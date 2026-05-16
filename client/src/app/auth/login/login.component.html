@@ -1,0 +1,260 @@
+<div class="login-command-page">
+
+  <section class="visual-panel">
+
+    <div class="bg-layer bg-one"></div>
+    <div class="bg-layer bg-two"></div>
+    <div class="bg-layer bg-three"></div>
+
+    <div class="dark-gradient"></div>
+    <div class="noise-layer"></div>
+    <div class="grid-layer"></div>
+    <div class="particle-layer"></div>
+
+    <svg class="route-map" viewBox="0 0 900 600" preserveAspectRatio="none">
+      <defs>
+        <filter id="routeGlow">
+          <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="blur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <path
+        class="route-line route-line-main"
+        d="M70,460 C180,380 200,300 330,330 C470,370 480,160 620,190 C735,215 765,130 850,95"
+      ></path>
+
+      <path
+        class="route-line route-line-secondary"
+        d="M120,120 C230,190 300,150 380,210 C470,285 560,260 630,330 C700,400 760,385 830,455"
+      ></path>
+
+      <circle class="map-dot" cx="70" cy="460" r="8"></circle>
+      <circle class="map-dot" cx="330" cy="330" r="8"></circle>
+      <circle class="map-dot" cx="620" cy="190" r="8"></circle>
+      <circle class="map-dot" cx="850" cy="95" r="8"></circle>
+
+      <circle class="ping ping-one" cx="330" cy="330" r="14"></circle>
+      <circle class="ping ping-two" cx="620" cy="190" r="14"></circle>
+      <circle class="ping ping-three" cx="850" cy="95" r="14"></circle>
+    </svg>
+
+    <div class="visual-content">
+      <div class="eyebrow">MoveIQ Fleet Intelligence</div>
+
+      <h1>Manage Every Move</h1>
+
+      <p>
+        Centralized fleet management for vehicles, drivers, maintenance records,
+        insurance policies, and secure admin-controlled operations.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="login-panel">
+
+    <div class="login-card">
+
+      <div class="card-glow"></div>
+
+      <div class="card-topbar">
+        <div class="system-chip">
+          <span class="green-pulse"></span>
+          Admin Gateway
+        </div>
+
+        <div class="clock-box">
+          <span>SECURE OPS</span>
+          <strong>IST</strong>
+        </div>
+      </div>
+
+      <div class="brand-area">
+        <div class="logo-mark">🚚</div>
+
+        <div>
+          <h2>MoveIQ</h2>
+          <p>Manage Every Move</p>
+        </div>
+      </div>
+
+      <div class="login-heading">
+        <h3>Admin Control Center</h3>
+        <p>
+          Authenticate to access your MoveIQ admin dashboard and manage fleet operations.
+        </p>
+      </div>
+
+      <div class="alert-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+
+        <div class="form-group field-animate field-delay-1">
+          <label>Admin Username / Email</label>
+
+          <div class="input-shell">
+            <span class="input-icon">✉</span>
+
+            <input
+              type="text"
+              placeholder="Enter admin username or email"
+              formControlName="username"
+              [class.is-invalid]="
+                loginForm.get('username')?.invalid &&
+                (
+                  loginForm.get('username')?.dirty ||
+                  loginForm.get('username')?.touched ||
+                  submitted
+                )
+              "
+            />
+          </div>
+
+          <small
+            class="error"
+            *ngIf="
+              loginForm.get('username')?.hasError('required') &&
+              (
+                loginForm.get('username')?.dirty ||
+                loginForm.get('username')?.touched ||
+                submitted
+              )
+            "
+          >
+            Admin username or email is required.
+          </small>
+        </div>
+
+        <div class="form-group field-animate field-delay-2">
+          <label>Password</label>
+
+          <div class="input-shell">
+            <span class="input-icon">🔒</span>
+
+            <input
+              type="password"
+              placeholder="Enter admin password"
+              formControlName="password"
+              [class.is-invalid]="
+                loginForm.get('password')?.invalid &&
+                (
+                  loginForm.get('password')?.dirty ||
+                  loginForm.get('password')?.touched ||
+                  submitted
+                )
+              "
+            />
+          </div>
+
+          <small
+            class="error"
+            *ngIf="
+              loginForm.get('password')?.hasError('required') &&
+              (
+                loginForm.get('password')?.dirty ||
+                loginForm.get('password')?.touched ||
+                submitted
+              )
+            "
+          >
+            Password is required.
+          </small>
+        </div>
+
+        <div class="form-group field-animate field-delay-3">
+          <label>Captcha Verification</label>
+
+          <div class="captcha-shell">
+            <div class="captcha-question">
+              <span *ngIf="!captchaLoading && captchaQuestion">
+                {{ captchaQuestion }}
+              </span>
+
+              <span *ngIf="captchaLoading">
+                Loading captcha...
+              </span>
+
+              <span *ngIf="!captchaLoading && !captchaQuestion">
+                Captcha not loaded
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="captcha-refresh"
+              (click)="loadCaptcha()"
+              [disabled]="captchaLoading"
+            >
+              Refresh
+            </button>
+          </div>
+
+          <div class="input-shell captcha-input">
+            <span class="input-icon">🧩</span>
+
+            <input
+              type="text"
+              placeholder="Enter captcha answer"
+              formControlName="captchaAnswer"
+              [class.is-invalid]="
+                loginForm.get('captchaAnswer')?.invalid &&
+                (
+                  loginForm.get('captchaAnswer')?.dirty ||
+                  loginForm.get('captchaAnswer')?.touched ||
+                  submitted
+                )
+              "
+            />
+          </div>
+
+          <small
+            class="error"
+            *ngIf="
+              loginForm.get('captchaAnswer')?.hasError('required') &&
+              (
+                loginForm.get('captchaAnswer')?.dirty ||
+                loginForm.get('captchaAnswer')?.touched ||
+                submitted
+              )
+            "
+          >
+            Captcha answer is required.
+          </small>
+        </div>
+
+        <div class="login-options field-animate field-delay-4">
+          <span class="admin-only-chip">Admin-only access</span>
+          <a routerLink="/forgot-password">Forgot password?</a>
+        </div>
+
+        <button
+          type="submit"
+          class="access-btn field-animate field-delay-5"
+          [disabled]="loading || captchaLoading"
+        >
+          {{ loading ? 'Authenticating...' : 'Access Admin Dashboard' }}
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="request-row field-animate field-delay-5">
+        <span>New admin?</span>
+        <a routerLink="/register">Create admin account</a>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
