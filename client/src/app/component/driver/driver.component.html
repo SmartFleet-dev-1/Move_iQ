@@ -4,11 +4,60 @@
     <h2>👤 Manage Drivers</h2>
   </div>
 
-  <!-- Add/Edit Driver Form -->
+  <!-- ===== 🆕 LINK REGISTERED DRIVER (BEFORE FORM) ===== -->
+  <div class="card-section link-section" *ngIf="!editing">
+
+    <div class="card-header">
+      🔗 Link Registered Driver
+    </div>
+
+    <div class="card-body">
+
+      <p class="link-desc">
+        Select a driver who has already registered on the platform. After selecting, fill in their profile details below.
+      </p>
+
+      <div class="link-row">
+        <div class="link-dropdown-wrap">
+          <label>Registered Drivers</label>
+          <select
+            class="form-control"
+            [(ngModel)]="selectedExisting"
+            (change)="onDriverSelected()">
+            <option value="">-- Select registered driver --</option>
+            <option *ngFor="let acc of unlinkedAccounts" [value]="acc">
+              {{ acc }} (registered)
+            </option>
+          </select>
+        </div>
+
+        <div class="link-status">
+          <span class="link-badge linked" *ngIf="selectedExisting">
+            ✅ {{ selectedExisting }} selected
+          </span>
+          <span class="link-badge not-linked" *ngIf="!selectedExisting">
+            No driver selected
+          </span>
+        </div>
+      </div>
+
+      <div class="link-hint" *ngIf="unlinkedAccounts.length === 0">
+        <span class="hint-icon">ℹ️</span>
+        No unlinked driver accounts found. Drivers must register themselves first on the registration page.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===== ADD/EDIT DRIVER FORM ===== -->
   <div class="card-section">
 
     <div class="card-header">
-      {{ editing ? 'Update Driver' : 'Add New Driver' }}
+      {{ editing ? 'Update Driver' : 'Add Driver Profile' }}
+      <span class="header-tag" *ngIf="selectedExisting && !editing">
+        Linking to: {{ selectedExisting }}
+      </span>
     </div>
 
     <div class="card-body">
@@ -147,7 +196,7 @@
 
   </div>
 
-  <!-- Search and Filter -->
+  <!-- ===== SEARCH & FILTER ===== -->
   <div class="card-section">
 
     <div class="card-header">
@@ -210,7 +259,7 @@
 
   </div>
 
-  <!-- Driver List -->
+  <!-- ===== DRIVER LIST ===== -->
   <div class="card-section">
 
     <div class="card-header">
@@ -276,103 +325,6 @@
 
     </div>
 
-  </div>
-
-  <!-- ===== POPUP: Set Login Credentials ===== -->
-  <div class="popup-overlay" *ngIf="showPopup" (click)="$event.stopPropagation()">
-    <div class="popup-card" (click)="$event.stopPropagation()">
-
-      <div class="popup-icon">🔐</div>
-
-      <h3 class="popup-title">Set Driver Login Credentials</h3>
-      <p class="popup-desc">
-        Create or link a login account for <strong>{{ pendingDriverPayload?.driverName }}</strong>
-      </p>
-
-      <!-- OPTION 1: Link Existing -->
-      <div class="popup-section" *ngIf="unlinkedAccounts.length > 0">
-        <div class="popup-section-label">📋 Link Existing Registered Driver</div>
-
-        <div class="popup-field">
-          <select [(ngModel)]="selectedExisting" class="popup-select">
-            <option value="">-- Select registered driver --</option>
-            <option *ngFor="let acc of unlinkedAccounts" [value]="acc">
-              {{ acc }} (already registered)
-            </option>
-          </select>
-        </div>
-
-        <button
-          class="btn-link-existing"
-          (click)="linkExistingAccount()"
-          [disabled]="popupLoading || !selectedExisting">
-          {{ popupLoading ? 'Linking...' : '🔗 Link This Account' }}
-        </button>
-
-        <div class="popup-divider">
-          <span>OR</span>
-        </div>
-      </div>
-
-      <!-- No accounts message -->
-      <div class="popup-no-accounts" *ngIf="unlinkedAccounts.length === 0">
-        <small>ℹ️ No self-registered driver accounts found to link.</small>
-      </div>
-
-      <!-- OPTION 2: Create New -->
-      <div class="popup-section-label">🆕 Create New Account</div>
-
-      <div class="popup-field">
-        <label>Username <span>*</span></label>
-        <input
-          type="text"
-          [(ngModel)]="popupUsername"
-          placeholder="e.g. rajesh123"
-          [class.is-invalid]="popupError && !popupUsername.trim()"
-        />
-      </div>
-
-      <div class="popup-field">
-        <label>Password <span>*</span></label>
-        <input
-          type="password"
-          [(ngModel)]="popupPassword"
-          placeholder="Min 4 characters"
-          [class.is-invalid]="popupError && !popupPassword.trim()"
-        />
-      </div>
-
-      <div class="popup-field">
-        <label>Email <span>*</span></label>
-        <input
-          type="email"
-          [(ngModel)]="popupEmail"
-          placeholder="e.g. rajesh@gmail.com"
-          [class.is-invalid]="popupError && !popupEmail.trim()"
-        />
-      </div>
-
-      <div class="popup-error" *ngIf="popupError">
-        ⚠️ {{ popupError }}
-      </div>
-
-      <div class="popup-actions">
-        <button
-          class="btn-confirm"
-          (click)="confirmCredentials()"
-          [disabled]="popupLoading">
-          {{ popupLoading ? 'Creating...' : '✅ Confirm & Create Account' }}
-        </button>
-
-        <button
-          class="btn-skip"
-          (click)="skipCredentials()"
-          [disabled]="popupLoading">
-          Skip — No Login Account
-        </button>
-      </div>
-
-    </div>
   </div>
 
   <!-- ===== TOAST ===== -->

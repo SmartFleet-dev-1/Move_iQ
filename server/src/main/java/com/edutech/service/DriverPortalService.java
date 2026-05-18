@@ -66,7 +66,7 @@ public class DriverPortalService {
             return dto;
         }
 
-        Vehicle vehicle = vehicles.get(0); // primary vehicle
+        Vehicle vehicle = vehicles.get(0);
         dto.setVehicleAssigned(true);
         dto.setVehicleId(vehicle.getVehicleId());
         dto.setVehicleNumber(vehicle.getVehicleNumber());
@@ -78,7 +78,7 @@ public class DriverPortalService {
         dto.setMileage(vehicle.getMileage());
         dto.setVehicleStatus(vehicle.getStatus());
 
-        // 3. Find maintenance records for this vehicle
+        // 3. Find maintenance records
         List<MaintenanceRecord> records = maintenanceRecordRepository
                 .findByVehicleVehicleIdOrderByServiceDateDesc(vehicle.getVehicleId());
 
@@ -87,8 +87,6 @@ public class DriverPortalService {
             dto.setTotalMaintenanceRecords(records.size());
             dto.setLastServiceDate(records.get(0).getServiceDate());
             dto.setLastServiceType(records.get(0).getServiceType());
-
-            // Find next service date from any record
             for (MaintenanceRecord r : records) {
                 if (r.getNextServiceDate() != null) {
                     dto.setNextServiceDate(r.getNextServiceDate());
@@ -99,7 +97,7 @@ public class DriverPortalService {
             dto.setHasMaintenanceRecords(false);
         }
 
-        // 4. Find insurance for this vehicle
+        // 4. Find insurance
         Optional<Insurance> insuranceOpt = insuranceRepository
                 .findByVehicleVehicleId(vehicle.getVehicleId());
 

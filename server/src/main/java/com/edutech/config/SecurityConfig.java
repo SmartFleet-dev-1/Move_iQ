@@ -41,18 +41,14 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     private PasswordEncoder passwordEncoder;
 
     @Override
-    protected void configure(
-            AuthenticationManagerBuilder auth) throws Exception {
-
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
         auth.userDetailsService(username -> {
             User user = userService.findByUsername(username);
-
             if (user == null) {
                 throw new org.springframework.security.core.userdetails.UsernameNotFoundException(
                         "User not found: " + username
                 );
             }
-
             return new org.springframework.security.core.userdetails.User(
                     user.getUsername(),
                     user.getPassword(),
@@ -60,13 +56,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                             new SimpleGrantedAuthority("ROLE_" + user.getRole().name())
                     )
             );
-
         }).passwordEncoder(passwordEncoder);
     }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-
         http.csrf().disable()
                 .authorizeRequests()
 
@@ -75,19 +69,18 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(
                         "/api/auth/register",
                         "/api/auth/login",
-                        "/api/auth/captcha"
+                        "/api/auth/captcha",
+                        "/api/auth/companies",
+                        "/api/payment/**"           // 🆕 dummy payment
                 ).permitAll()
 
-                /* Admin-only fleet APIs */
                 .antMatchers("/api/vehicles/**").hasRole("ADMIN")
                 .antMatchers("/api/drivers/**").hasRole("ADMIN")
                 .antMatchers("/api/maintenance/**").hasRole("ADMIN")
                 .antMatchers("/api/insurance/**").hasRole("ADMIN")
 
-                /* Driver-only APIs */
                 .antMatchers("/api/driver/**").hasRole("DRIVER")
 
-                /* Shared — any authenticated user */
                 .antMatchers("/api/auth/user").authenticated()
 
                 .anyRequest().authenticated()
@@ -95,10 +88,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
 
-        http.addFilterBefore(
-                jwtRequestFilter,
-                UsernamePasswordAuthenticationFilter.class
-        );
+        http.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
     }
 
     @Override

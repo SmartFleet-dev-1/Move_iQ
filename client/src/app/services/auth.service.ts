@@ -30,13 +30,14 @@ export class AuthService {
       loginRequest
     ).pipe(
       tap((response: LoginResponse) => {
+        this.clearStorage();       // 🆕 clear old data first
         this.saveLoginData(response);
       })
     );
   }
 
-  register(user: User): Observable<User> {
-    return this.http.post<User>(
+  register(user: any): Observable<any> {
+    return this.http.post<any>(
       `${this.serverName}/api/auth/register`,
       user
     );
@@ -53,11 +54,18 @@ export class AuthService {
     return this.getCurrentUser();
   }
 
+  // 🆕 Get all company names (for driver registration dropdown)
+  getCompanies(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.serverName}/api/auth/companies`
+    );
+  }
+
   // ═══════════════════════════════════
   //  SAVE LOGIN DATA
   // ═══════════════════════════════════
 
-  saveLoginData(response: LoginResponse): void {
+  saveLoginData(response: any): void {
     if (response) {
       const token = response.token || response.jwtToken;
 
@@ -75,6 +83,11 @@ export class AuthService {
 
       if (response.username) {
         this.setUsername(response.username);
+      }
+
+      // 🆕 Save company name
+      if (response.companyName) {
+        this.setCompanyName(response.companyName);
       }
     }
   }
@@ -137,6 +150,18 @@ export class AuthService {
   }
 
   // ═══════════════════════════════════
+  //  🆕 COMPANY NAME
+  // ═══════════════════════════════════
+
+  setCompanyName(companyName: string): void {
+    localStorage.setItem('companyName', companyName);
+  }
+
+  getCompanyName(): string | null {
+    return localStorage.getItem('companyName');
+  }
+
+  // ═══════════════════════════════════
   //  ROLE CHECKS
   // ═══════════════════════════════════
 
@@ -161,6 +186,7 @@ export class AuthService {
     localStorage.removeItem('role');
     localStorage.removeItem('userId');
     localStorage.removeItem('username');
+    localStorage.removeItem('companyName'); // 🆕
   }
 
   clearStorage(): void {

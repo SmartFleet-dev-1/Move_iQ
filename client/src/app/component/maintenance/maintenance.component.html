@@ -1,4 +1,3 @@
-
 <div class="maintenance-page">
 
   <!-- Header -->
@@ -63,6 +62,7 @@
             class="form-control"
             formControlName="serviceDate"
             [max]="today"
+            max="2100-12-31"
             [class.is-invalid]="isInvalid('serviceDate') || hasServiceDateFutureError()"
           />
 
@@ -140,7 +140,7 @@
           </small>
         </div>
 
-        <!-- Next Service Date -->
+        <!-- ✅ FIXED — Next Service Date must be AFTER service date -->
         <div class="form-group">
           <label>Next Service Date</label>
 
@@ -148,7 +148,13 @@
             type="date"
             class="form-control"
             formControlName="nextServiceDate"
+            [min]="maintenanceForm.get('serviceDate')?.value"
+            max="2100-12-31"
           />
+
+          <small class="hint" *ngIf="maintenanceForm.get('nextServiceDate')?.value">
+            Must be after service date
+          </small>
         </div>
 
       </div>
@@ -204,7 +210,6 @@
 
     <div class="filter-grid">
 
-      <!-- Search -->
       <div class="filter-item">
         <label>Search by Service Type</label>
 
@@ -222,7 +227,6 @@
         </div>
       </div>
 
-      <!-- Filter -->
       <div class="filter-item">
         <label>Filter by Service Date</label>
 
@@ -231,6 +235,7 @@
             type="date"
             class="form-control"
             [(ngModel)]="filterDate"
+            max="2100-12-31"
           />
 
           <button type="button" class="btn-primary-dark" (click)="filterByServiceDate()">
@@ -239,7 +244,6 @@
         </div>
       </div>
 
-      <!-- Reset -->
       <div class="filter-item">
         <label>&nbsp;</label>
 
@@ -250,7 +254,6 @@
 
     </div>
 
-    <!-- Sort -->
     <div class="sort-box">
       <span>Sort by Cost:</span>
 
@@ -306,7 +309,7 @@
             <td>{{ i + 1 }}</td>
 
             <td class="vehicle-cell">
-              {{ getVehicleDisplay(record.vehicle) }}
+              {{ record.vehicleNumber || 'N/A' }}
             </td>
 
             <td>{{ record.serviceDate }}</td>

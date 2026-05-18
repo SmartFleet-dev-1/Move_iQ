@@ -14,14 +14,25 @@
   <div class="noise-layer"></div>
   <div class="hex-grid"></div>
 
-  <!-- Floating Vehicles in Page Background -->
+  <!-- 🆕 Radar Pulse -->
+  <div class="radar-pulse"></div>
+  <div class="radar-pulse radar-pulse-2"></div>
+
+  <!-- Floating Vehicles -->
   <div class="vehicle-bg vehicle-bg-1">🚚</div>
   <div class="vehicle-bg vehicle-bg-2">🚛</div>
   <div class="vehicle-bg vehicle-bg-3">🚐</div>
   <div class="vehicle-bg vehicle-bg-4">🚗</div>
   <div class="vehicle-bg vehicle-bg-5">🚚</div>
+  <div class="vehicle-bg vehicle-bg-6">🏍️</div>
+  <div class="vehicle-bg vehicle-bg-7">🚌</div>
 
-  <!-- Floating Data Streams -->
+  <!-- 🆕 GPS Pin Markers -->
+  <div class="gps-pin gps-pin-1">📍</div>
+  <div class="gps-pin gps-pin-2">📍</div>
+  <div class="gps-pin gps-pin-3">📍</div>
+
+  <!-- Data Streams -->
   <div class="data-streams">
     <span>GPS 28.6139°N 77.2090°E</span>
     <span>ROUTE SYNC 04A</span>
@@ -31,49 +42,65 @@
     <span>VEHICLE TELEMETRY ONLINE</span>
   </div>
 
-  <!-- Animated Route Lines -->
+  <!-- 🆕 Left Data Streams -->
+  <div class="data-streams data-streams-left">
+    <span>CARGO TEMP 4.2°C</span>
+    <span>FUEL LEVEL 78%</span>
+    <span>DRIVER ACTIVE</span>
+    <span>DELIVERY ETA 14:30</span>
+  </div>
+
+  <!-- Route Lines -->
   <svg class="world-routes" viewBox="0 0 1200 600" preserveAspectRatio="none">
     <path d="M80 420 C250 280 390 360 520 250 C700 100 850 220 1080 130"></path>
     <path d="M120 180 C310 260 420 170 620 310 C780 430 940 320 1120 450"></path>
-
+    <path d="M0 350 C200 300 400 400 600 280 C800 160 1000 250 1200 200"></path>
     <circle cx="520" cy="250" r="8"></circle>
     <circle cx="850" cy="220" r="8"></circle>
     <circle cx="1080" cy="130" r="8"></circle>
+    <circle cx="300" cy="320" r="6"></circle>
+    <circle cx="600" cy="280" r="6"></circle>
   </svg>
+
+  <!-- 🆕 Floating Dashboard Metrics -->
+  <div class="float-metric float-metric-1">
+    <span class="metric-dot"></span>
+    <span>12 vehicles online</span>
+  </div>
+  <div class="float-metric float-metric-2">
+    <span class="metric-dot metric-dot-blue"></span>
+    <span>3 routes active</span>
+  </div>
+  <div class="float-metric float-metric-3">
+    <span class="metric-dot metric-dot-amber"></span>
+    <span>2 deliveries pending</span>
+  </div>
 
   <!-- Registration Card -->
   <div class="register-card">
 
     <div class="card-glow"></div>
-
-    <!-- Vehicles inside Card Background -->
     <div class="card-vehicle card-vehicle-1">🚚</div>
     <div class="card-vehicle card-vehicle-2">🚛</div>
     <div class="card-vehicle card-vehicle-3">🚐</div>
-
     <div class="card-road-line card-road-line-1"></div>
     <div class="card-road-line card-road-line-2"></div>
 
     <!-- Brand Header -->
     <div class="brand-header">
-      <div class="logo-orb">
-        🚚
-      </div>
-
+      <div class="logo-orb">🚚</div>
       <div>
         <h1>SmartFleet Pro</h1>
         <p>Your Fleet. Fully Commanded.</p>
       </div>
     </div>
 
-    <!-- Single Access Status -->
+    <!-- Access Status -->
     <div class="access-status">
-      <div class="access-node active">
-        <span>1</span>
-      </div>
-
+      <div class="access-node active"><span>1</span></div>
       <div class="access-line"></div>
-
+      <div class="access-node" [class.active]="registerForm.valid"><span>2</span></div>
+      <div class="access-line"></div>
       <div class="access-text">
         <strong>Account Registration</strong>
         <small>Identity verification · Secure profile · Dashboard access</small>
@@ -86,15 +113,9 @@
       <p>Register as Admin or Driver and initialize your fleet control profile.</p>
     </div>
 
-    <!-- Success Message -->
-    <div class="alert alert-success" *ngIf="successMessage">
-      ✅ {{ successMessage }}
-    </div>
-
-    <!-- Error Message -->
-    <div class="alert alert-danger" *ngIf="errorMessage">
-      ⚠️ {{ errorMessage }}
-    </div>
+    <!-- Messages -->
+    <div class="alert alert-success" *ngIf="successMessage">✅ {{ successMessage }}</div>
+    <div class="alert alert-danger" *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
 
     <!-- Form -->
     <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
@@ -104,167 +125,202 @@
         <!-- Username -->
         <div class="form-group field-delay-1">
           <label>Username</label>
-
           <div class="input-shell">
             <span class="input-icon">👤</span>
-
-            <input
-              type="text"
-              placeholder="Enter username"
-              formControlName="username"
+            <input type="text" placeholder="Min 6 chars, start with lowercase" formControlName="username"
               [class.is-invalid]="isInvalid('username')"
-              [class.is-valid]="registerForm.get('username')?.valid && registerForm.get('username')?.touched"
-            />
-
-            <span
-              class="valid-check"
-              *ngIf="registerForm.get('username')?.valid && registerForm.get('username')?.touched">
-              ✓
-            </span>
+              [class.is-valid]="registerForm.get('username')?.valid && registerForm.get('username')?.touched" />
+            <span class="valid-check"
+              *ngIf="registerForm.get('username')?.valid && registerForm.get('username')?.touched">✓</span>
           </div>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('username') && registerForm.get('username')?.hasError('required')">
             Username is required.
+          </small>
+          <small class="error"
+            *ngIf="isInvalid('username') && registerForm.get('username')?.hasError('pattern')">
+            Must start with lowercase, 6-20 chars, letters/numbers/underscore only.
           </small>
         </div>
 
         <!-- Email -->
         <div class="form-group field-delay-2">
           <label>Email Address</label>
-
           <div class="input-shell">
             <span class="input-icon">✉</span>
-
-            <input
-              type="email"
-              placeholder="name@company.com"
-              formControlName="email"
+            <input type="email" placeholder="name@company.com" formControlName="email"
               [class.is-invalid]="isInvalid('email')"
-              [class.is-valid]="registerForm.get('email')?.valid && registerForm.get('email')?.touched"
-            />
-
-            <span
-              class="valid-check"
-              *ngIf="registerForm.get('email')?.valid && registerForm.get('email')?.touched">
-              ✓
-            </span>
+              [class.is-valid]="registerForm.get('email')?.valid && registerForm.get('email')?.touched" />
+            <span class="valid-check"
+              *ngIf="registerForm.get('email')?.valid && registerForm.get('email')?.touched">✓</span>
           </div>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('email') && registerForm.get('email')?.hasError('required')">
             Email is required.
           </small>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('email') && registerForm.get('email')?.hasError('email')">
             Enter a valid email address.
           </small>
         </div>
 
-        <!-- Password -->
+        <!-- Password with show/hide -->
         <div class="form-group field-delay-3">
           <label>Password</label>
-
           <div class="input-shell">
             <span class="input-icon">🔒</span>
-
-            <input
-              type="password"
-              placeholder="Create secure password"
-              formControlName="password"
+            <input [type]="passwordFieldType" placeholder="Create secure password" formControlName="password"
               [class.is-invalid]="isInvalid('password')"
-              [class.is-valid]="registerForm.get('password')?.valid && registerForm.get('password')?.touched"
-            />
-
-            <span
-              class="valid-check"
-              *ngIf="registerForm.get('password')?.valid && registerForm.get('password')?.touched">
-              ✓
+              [class.is-valid]="registerForm.get('password')?.valid && registerForm.get('password')?.touched" />
+            <span class="toggle-pass" (click)="togglePasswordVisibility()">
+              {{ passwordFieldType === 'password' ? '👁️' : '🙈' }}
             </span>
           </div>
-
           <div class="static-strength">
-            <span></span>
-            <span></span>
-            <span></span>
-            <small>Secure access credential</small>
+            <span [class.strength-active]="registerForm.get('password')?.value?.length >= 4"></span>
+            <span [class.strength-active]="registerForm.get('password')?.value?.length >= 8"></span>
+            <span [class.strength-active]="registerForm.get('password')?.valid"></span>
+            <small>Min 8 · Upper · Lower · Number · Special</small>
           </div>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('password') && registerForm.get('password')?.hasError('required')">
             Password is required.
+          </small>
+          <small class="error"
+            *ngIf="isInvalid('password') && registerForm.get('password')?.hasError('pattern')">
+            Min 8 chars with uppercase, lowercase, number & special character.
+          </small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group field-delay-4">
+          <label>Confirm Password</label>
+          <div class="input-shell">
+            <span class="input-icon">🔐</span>
+            <input type="password" placeholder="Re-enter password" formControlName="retypePassword"
+              [class.is-invalid]="isInvalid('retypePassword') || (registerForm.hasError('notMatch') && registerForm.get('retypePassword')?.touched)"
+              [class.is-valid]="registerForm.get('retypePassword')?.valid && !registerForm.hasError('notMatch') && registerForm.get('retypePassword')?.touched" />
+            <span class="valid-check"
+              *ngIf="registerForm.get('retypePassword')?.valid && !registerForm.hasError('notMatch') && registerForm.get('retypePassword')?.touched">✓</span>
+          </div>
+          <small class="error"
+            *ngIf="isInvalid('retypePassword') && registerForm.get('retypePassword')?.hasError('required')">
+            Please confirm your password.
+          </small>
+          <small class="error"
+            *ngIf="registerForm.hasError('notMatch') && registerForm.get('retypePassword')?.touched">
+            Passwords do not match.
           </small>
         </div>
 
         <!-- Contact Number -->
-        <div class="form-group field-delay-4">
+        <div class="form-group field-delay-5">
           <label>Contact Number</label>
-
           <div class="input-shell">
             <span class="input-icon">📱</span>
-
-            <input
-              type="text"
-              maxlength="10"
-              placeholder="10 digit contact number"
+            <input type="text" maxlength="10" placeholder="10 digit contact number"
               formControlName="contactNumber"
               [class.is-invalid]="isInvalid('contactNumber')"
-              [class.is-valid]="registerForm.get('contactNumber')?.valid && registerForm.get('contactNumber')?.touched"
-            />
-
-            <span
-              class="valid-check"
-              *ngIf="registerForm.get('contactNumber')?.valid && registerForm.get('contactNumber')?.touched">
-              ✓
-            </span>
+              [class.is-valid]="registerForm.get('contactNumber')?.valid && registerForm.get('contactNumber')?.touched && registerForm.get('contactNumber')?.value" />
+            <span class="valid-check"
+              *ngIf="registerForm.get('contactNumber')?.valid && registerForm.get('contactNumber')?.touched && registerForm.get('contactNumber')?.value">✓</span>
           </div>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('contactNumber') && registerForm.get('contactNumber')?.hasError('pattern')">
             Contact number must be exactly 10 digits.
           </small>
         </div>
 
         <!-- Role -->
-        <div class="form-group full-width field-delay-5">
+        <div class="form-group field-delay-6">
           <label>Access Role</label>
-
           <div class="input-shell">
             <span class="input-icon">🛡️</span>
-
-            <select
-              formControlName="role"
+            <select formControlName="role"
               [class.is-invalid]="isInvalid('role')"
               [class.is-valid]="registerForm.get('role')?.valid && registerForm.get('role')?.touched">
               <option value="">Select role</option>
               <option value="ADMIN">ADMIN — Fleet Manager</option>
               <option value="DRIVER">DRIVER — Vehicle Operator</option>
             </select>
-
-            <span
-              class="valid-check"
-              *ngIf="registerForm.get('role')?.valid && registerForm.get('role')?.touched">
-              ✓
-            </span>
+            <span class="valid-check"
+              *ngIf="registerForm.get('role')?.valid && registerForm.get('role')?.touched">✓</span>
           </div>
-
-          <small
-            class="error"
+          <small class="error"
             *ngIf="isInvalid('role') && registerForm.get('role')?.hasError('required')">
             Role is required.
           </small>
         </div>
 
+        <!-- Company Name (ADMIN) -->
+        <div class="form-group full-width field-delay-7" *ngIf="selectedRole === 'ADMIN'">
+          <label>Company Name <span style="color:#dc3545">*</span></label>
+          <div class="input-shell">
+            <span class="input-icon">🏢</span>
+            <input type="text" placeholder="e.g. Chandra Transport Services"
+              formControlName="companyName"
+              [class.is-invalid]="isInvalid('companyName')"
+              [class.is-valid]="registerForm.get('companyName')?.valid && registerForm.get('companyName')?.touched" />
+            <span class="valid-check"
+              *ngIf="registerForm.get('companyName')?.valid && registerForm.get('companyName')?.touched">✓</span>
+          </div>
+          <small class="hint-text">
+            This will be your fleet identity. Drivers will select this name during registration.
+          </small>
+          <small class="error"
+            *ngIf="isInvalid('companyName') && registerForm.get('companyName')?.hasError('required')">
+            Company name is required for Admin.
+          </small>
+        </div>
+
+        <!-- Company Dropdown (DRIVER) -->
+        <div class="form-group full-width field-delay-7" *ngIf="selectedRole === 'DRIVER'">
+          <label>Select Your Company <span style="color:#dc3545">*</span></label>
+          <div class="input-shell">
+            <span class="input-icon">🏢</span>
+            <select formControlName="companyName"
+              [class.is-invalid]="isInvalid('companyName')"
+              [class.is-valid]="registerForm.get('companyName')?.valid && registerForm.get('companyName')?.touched">
+              <option value="">-- Choose your fleet company --</option>
+              <option *ngFor="let company of companies" [value]="company">{{ company }}</option>
+            </select>
+            <span class="valid-check"
+              *ngIf="registerForm.get('companyName')?.valid && registerForm.get('companyName')?.touched">✓</span>
+          </div>
+          <small class="hint-text">
+            Ask your fleet admin for the company name. Only registered companies are shown.
+          </small>
+          <small class="error"
+            *ngIf="isInvalid('companyName') && registerForm.get('companyName')?.hasError('required')">
+            Please select your company.
+          </small>
+          <small class="hint-text" *ngIf="companies.length === 0" style="color: #f59e0b;">
+            ⚠️ No companies registered yet. An Admin must register first.
+          </small>
+        </div>
+
       </div>
 
-      <!-- Insight Callout -->
-      <div class="insight-callout">
+      <!-- Admin pricing callout -->
+      <div class="insight-callout" *ngIf="selectedRole === 'ADMIN'">
+        <div class="insight-icon">💳</div>
+        <div>
+          <strong>Admin Subscription — ₹999/month</strong>
+          <p>Admins manage the entire fleet. A one-time payment is required to activate your fleet dashboard.</p>
+        </div>
+      </div>
+
+      <!-- Driver callout -->
+      <div class="insight-callout" *ngIf="selectedRole === 'DRIVER'">
+        <div class="insight-icon">📡</div>
+        <div>
+          <strong>Driver Access — Free</strong>
+          <p>Drivers get free access to their assigned vehicle dashboard.</p>
+        </div>
+      </div>
+
+      <!-- Default callout -->
+      <div class="insight-callout" *ngIf="!selectedRole">
         <div class="insight-icon">📡</div>
         <div>
           <strong>Profile ready</strong>
@@ -272,10 +328,12 @@
         </div>
       </div>
 
-      <!-- Submit -->
-      <button type="submit" class="btn-launch">
-        Create My Account
-        <span>→</span>
+      <!-- Submit Button -->
+      <button type="submit" class="btn-launch" [disabled]="paymentLoading">
+        <span *ngIf="selectedRole === 'ADMIN'">Register & Pay ₹999</span>
+        <span *ngIf="selectedRole === 'DRIVER'">Create My Account</span>
+        <span *ngIf="!selectedRole">Create My Account</span>
+        <span class="btn-arrow">→</span>
       </button>
 
     </form>
@@ -289,26 +347,133 @@
   </div>
 
 </div>
-<!-- Launch Car Animation Overlay -->
+
+<!-- ═══════════════════════════════════════════════
+     DUMMY PAYMENT MODAL
+     ═══════════════════════════════════════════════ -->
+<div class="payment-overlay" *ngIf="showPaymentModal" (click)="closePaymentModal()">
+  <div class="payment-modal" (click)="$event.stopPropagation()">
+
+    <!-- Payment Success State -->
+    <div class="payment-success-state" *ngIf="paymentSuccess">
+      <div class="success-ring"></div>
+      <div class="success-checkmark">✅</div>
+      <h3>Payment Successful!</h3>
+      <p>Processing your registration...</p>
+      <div class="success-confetti">
+        <span>🎉</span><span>✨</span><span>🎊</span>
+      </div>
+    </div>
+
+    <!-- Payment Form State -->
+    <div *ngIf="!paymentSuccess">
+
+      <div class="payment-header">
+        <div class="payment-logo">🚚</div>
+        <div>
+          <h3>SmartFleet Pro</h3>
+          <p>Subscription Payment</p>
+        </div>
+        <button class="payment-close" (click)="closePaymentModal()" [disabled]="paymentProcessing">✕</button>
+      </div>
+
+      <!-- Secure badge -->
+      <div class="payment-secure-strip">
+        🔒 256-bit SSL Encrypted · Secure Transaction
+      </div>
+
+      <div class="payment-plan">
+        <div class="plan-info">
+          <strong>SmartFleet Pro — Fleet Management</strong>
+          <small>Full dashboard access · Unlimited vehicles · Driver management</small>
+        </div>
+        <div class="plan-price">₹999<small>/month</small></div>
+      </div>
+
+      <div class="payment-methods">
+        <button type="button" [class.active]="paymentMethod === 'card'" (click)="paymentMethod = 'card'">💳 Card</button>
+        <button type="button" [class.active]="paymentMethod === 'upi'" (click)="paymentMethod = 'upi'">📱 UPI</button>
+        <button type="button" [class.active]="paymentMethod === 'bank'" (click)="paymentMethod = 'bank'">🏦 Net Banking</button>
+      </div>
+
+      <div class="payment-form" *ngIf="paymentMethod === 'card'">
+        <div class="pay-field">
+          <label>Card Number</label>
+          <div class="card-input-wrap">
+            <input type="text" value="4111 1111 1111 1111" readonly />
+            <span class="card-brand">VISA</span>
+          </div>
+        </div>
+        <div class="pay-row">
+          <div class="pay-field">
+            <label>Expiry</label>
+            <input type="text" value="12/28" readonly />
+          </div>
+          <div class="pay-field">
+            <label>CVV</label>
+            <input type="text" value="•••" readonly />
+          </div>
+        </div>
+        <div class="pay-field">
+          <label>Name on Card</label>
+          <input type="text" [value]="registerForm.get('username')?.value || 'Fleet Admin'" readonly />
+        </div>
+      </div>
+
+      <div class="payment-form" *ngIf="paymentMethod === 'upi'">
+        <div class="pay-field">
+          <label>UPI ID</label>
+          <input type="text" value="admin@smartfleet" readonly />
+        </div>
+        <div class="upi-icons">
+          <span>📱 GPay</span>
+          <span>📱 PhonePe</span>
+          <span>📱 Paytm</span>
+        </div>
+      </div>
+
+      <div class="payment-form" *ngIf="paymentMethod === 'bank'">
+        <div class="pay-field">
+          <label>Select Bank</label>
+          <input type="text" value="SmartFleet National Bank" readonly />
+        </div>
+      </div>
+
+      <div class="payment-demo-notice">
+        🎯 This is a demo payment. No real money will be charged.
+      </div>
+
+      <button class="btn-pay" (click)="processPayment()" [disabled]="paymentProcessing">
+        <span *ngIf="!paymentProcessing">🔒 Pay ₹999 Securely</span>
+        <span *ngIf="paymentProcessing" class="pay-loading">
+          <span class="pay-spinner"></span>
+          Processing Payment...
+        </span>
+      </button>
+
+      <div class="payment-footer">
+        <span>🔒 Secured by SmartFleet Pay</span>
+        <span>Order: {{ orderId }}</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Launch Animation -->
 <div class="launch-overlay" *ngIf="launching">
-
   <div class="launch-grid"></div>
-
   <div class="launch-message">
     <div class="launch-badge">ACCESS GRANTED</div>
     <h2>Initializing Command Center</h2>
     <p>Redirecting to login gateway...</p>
   </div>
-
   <div class="road">
     <div class="road-line"></div>
     <div class="speed-line speed-line-1"></div>
     <div class="speed-line speed-line-2"></div>
     <div class="speed-line speed-line-3"></div>
-
-    <div class="launch-car">
-      🚗
-    </div>
+    <div class="launch-car">🚗</div>
   </div>
-
 </div>

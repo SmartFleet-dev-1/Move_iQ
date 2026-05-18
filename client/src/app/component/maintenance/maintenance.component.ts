@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
@@ -7,7 +6,6 @@ import {
   Validators
 } from '@angular/forms';
 import { HttpService } from '../../../services/http.service';
-
 
 @Component({
   selector: 'app-maintenance',
@@ -92,6 +90,14 @@ export class MaintenanceComponent implements OnInit {
       return;
     }
 
+    // ✅ FIXED — validate next service date is AFTER service date
+    const nextDate = this.maintenanceForm.value.nextServiceDate;
+    const serviceDate = this.maintenanceForm.value.serviceDate;
+    if (nextDate && serviceDate && nextDate <= serviceDate) {
+      this.errorMessage = 'Next service date must be after the service date.';
+      return;
+    }
+
     const vehicleId = Number(this.maintenanceForm.value.vehicleId);
 
     const maintenancePayload = {
@@ -128,6 +134,7 @@ export class MaintenanceComponent implements OnInit {
     }
   }
 
+  // ✅ FIXED — use record.vehicleId directly (flat DTO field)
   editMaintenance(record: any): void {
     this.editing = true;
     this.editingId = record.maintenanceId;
@@ -135,7 +142,7 @@ export class MaintenanceComponent implements OnInit {
     this.errorMessage = '';
 
     this.maintenanceForm.patchValue({
-      vehicleId: record.vehicle?.vehicleId || '',
+      vehicleId: record.vehicleId || '',
       serviceDate: record.serviceDate,
       serviceType: record.serviceType,
       serviceCenter: record.serviceCenter,
@@ -144,22 +151,13 @@ export class MaintenanceComponent implements OnInit {
       remarks: record.remarks || ''
     });
 
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   deleteMaintenance(id: number): void {
-    if (!id) {
-      return;
-    }
-
+    if (!id) return;
     const confirmDelete = confirm('Are you sure you want to delete this maintenance record?');
-
-    if (!confirmDelete) {
-      return;
-    }
+    if (!confirmDelete) return;
 
     this.successMessage = '';
     this.errorMessage = '';
@@ -178,7 +176,6 @@ export class MaintenanceComponent implements OnInit {
   searchByServiceType(): void {
     this.successMessage = '';
     this.errorMessage = '';
-
     if (!this.searchServiceType.trim()) {
       this.loadMaintenanceRecords();
       return;
@@ -198,7 +195,6 @@ export class MaintenanceComponent implements OnInit {
   filterByServiceDate(): void {
     this.successMessage = '';
     this.errorMessage = '';
-
     if (!this.filterDate) {
       this.loadMaintenanceRecords();
       return;
@@ -210,7 +206,7 @@ export class MaintenanceComponent implements OnInit {
       },
       error: (error: any) => {
         this.maintenanceRecords = [];
-        this.errorMessage = this.extractErrorMessage(error, 'No records found for selected service date.');
+        this.errorMessage = this.extractErrorMessage(error, 'No records found.');
       }
     });
   }
@@ -224,7 +220,7 @@ export class MaintenanceComponent implements OnInit {
         this.maintenanceRecords = data;
       },
       error: (error: any) => {
-        this.errorMessage = this.extractErrorMessage(error, 'Failed to sort maintenance records.');
+        this.errorMessage = this.extractErrorMessage(error, 'Failed to sort.');
       }
     });
   }
@@ -247,7 +243,6 @@ export class MaintenanceComponent implements OnInit {
       nextServiceDate: '',
       remarks: ''
     });
-
     this.submitted = false;
     this.editing = false;
     this.editingId = null;
@@ -261,7 +256,6 @@ export class MaintenanceComponent implements OnInit {
 
   isInvalid(controlName: string): boolean {
     const control = this.maintenanceForm.get(controlName);
-
     return !!(
       control &&
       control.invalid &&
@@ -272,82 +266,38 @@ export class MaintenanceComponent implements OnInit {
   hasServiceDateFutureError(): boolean {
     return !!(
       this.maintenanceForm.hasError('serviceDateFuture') &&
-      (
-        this.maintenanceForm.get('serviceDate')?.dirty ||
-        this.maintenanceForm.get('serviceDate')?.touched ||
-        this.submitted
-      )
+      (this.maintenanceForm.get('serviceDate')?.dirty ||
+       this.maintenanceForm.get('serviceDate')?.touched ||
+       this.submitted)
     );
   }
 
   serviceDateNotFutureValidator(control: AbstractControl): { [key: string]: boolean } | null {
     const serviceDate = control.get('serviceDate')?.value;
-
-    if (!serviceDate) {
-      return null;
-    }
-
-    const selectedDate = new Date(serviceDate);
+    if (!serviceDate) return null;
+    const selected = new Date(serviceDate);
     const todayDate = new Date();
-
-    selectedDate.setHours(0, 0, 0, 0);
+    selected.setHours(0, 0, 0, 0);
     todayDate.setHours(0, 0, 0, 0);
-
-    if (selectedDate > todayDate) {
-      return { serviceDateFuture: true };
-    }
-
+    if (selected > todayDate) return { serviceDateFuture: true };
     return null;
   }
 
   isUpcomingService(nextServiceDate: string): boolean {
-    if (!nextServiceDate) {
-      return false;
-    }
-
+    if (!nextServiceDate) return false;
     const todayDate = new Date();
     const targetDate = new Date(nextServiceDate);
-
     todayDate.setHours(0, 0, 0, 0);
     targetDate.setHours(0, 0, 0, 0);
-
-    const diffTime = targetDate.getTime() - todayDate.getTime();
-    const diffDays = diffTime / (1000 * 60 * 60 * 24);
-
+    const diffDays = (targetDate.getTime() - todayDate.getTime()) / (1000 * 60 * 60 * 24);
     return diffDays >= 0 && diffDays <= 30;
   }
 
-  getVehicleDisplay(vehicle: any): string {
-    if (!vehicle) {
-      return 'N/A';
-    }
-
-    const vehicleNumber = vehicle.vehicleNumber || '';
-    const brand = vehicle.brand || '';
-    const model = vehicle.model || '';
-
-    return `${vehicleNumber} - ${brand} ${model}`.trim();
-  }
-
   private extractErrorMessage(error: any, defaultMessage: string): string {
-    console.error('Maintenance API error:', error);
-
-    if (error?.error?.message) {
-      return error.error.message;
-    }
-
-    if (error?.error?.error) {
-      return error.error.error;
-    }
-
-    if (typeof error?.error === 'string') {
-      return error.error;
-    }
-
-    if (error?.message) {
-      return error.message;
-    }
-
+    if (error?.error?.message) return error.error.message;
+    if (error?.error?.error) return error.error.error;
+    if (typeof error?.error === 'string') return error.error;
+    if (error?.message) return error.message;
     return defaultMessage;
   }
 }

@@ -1,79 +1,94 @@
 package com.edutech.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.edutech.dto.InsuranceDTO;
 import com.edutech.entity.Insurance;
 import com.edutech.service.InsuranceService;
+import com.edutech.service.UserService;
+import com.edutech.service.VehicleService;
 
 import javax.validation.Valid;
+import java.security.Principal;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/insurance")
 @CrossOrigin("*")
 public class InsuranceController {
 
-     @Autowired
-     private InsuranceService service;
+    @Autowired
+    private InsuranceService service;
 
-     // ✅ POST /api/insurance?vehicleId=
-     @PostMapping
-     public ResponseEntity<InsuranceDTO> addInsurance(
-               @RequestParam Long vehicleId,
-               @Valid @RequestBody Insurance insurance) {
+    @Autowired
+    private UserService userService; // 🆕
 
-          return ResponseEntity.status(201).body(service.addInsurance(insurance, vehicleId));
-     }
+    @Autowired
+    private VehicleService vehicleService; // 🆕
 
-     // ✅ GET /api/insurance
-     @GetMapping
-     public ResponseEntity<List<InsuranceDTO>> getAllInsurance() {
-          return ResponseEntity.ok(service.getAllInsurance());
-     }
+    // 🆕 Helper
+    private Set<Long> getCompanyVehicleIds(Principal principal) {
+        String companyName = userService.getCompanyForUser(principal.getName());
+        return vehicleService.getVehicleIdsByCompany(companyName);
+    }
 
-     // ✅ GET /api/insurance/{id}
-     @GetMapping("/{id}")
-     public ResponseEntity<InsuranceDTO> getInsuranceById(@PathVariable Long id) {
-          return ResponseEntity.ok(service.getInsuranceById(id));
-     }
+    // POST
+    @PostMapping
+    public ResponseEntity<InsuranceDTO> addInsurance(
+            @RequestParam Long vehicleId,
+            @Valid @RequestBody Insurance insurance) {
+        return ResponseEntity.status(201).body(service.addInsurance(insurance, vehicleId));
+    }
 
-     // ✅ PUT /api/insurance/{id}?vehicleId=
-     @PutMapping("/{id}")
-     public ResponseEntity<InsuranceDTO> updateInsurance(
-               @PathVariable Long id,
-               @RequestParam Long vehicleId,
-               @Valid @RequestBody Insurance insurance) {
+    // GET all — filtered by company
+    @GetMapping
+    public ResponseEntity<List<InsuranceDTO>> getAllInsurance(Principal principal) {
+        return ResponseEntity.ok(service.getAllInsuranceByCompany(getCompanyVehicleIds(principal))); // 🆕
+    }
 
-          return ResponseEntity.ok(service.updateInsurance(id, insurance, vehicleId));
-     }
+    // GET by id
+    @GetMapping("/{id}")
+    public ResponseEntity<InsuranceDTO> getInsuranceById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getInsuranceById(id));
+    }
 
-     // ✅ DELETE /api/insurance/{id}
-     @DeleteMapping("/{id}")
-     public ResponseEntity<String> deleteInsurance(@PathVariable Long id) {
-          service.deleteInsurance(id);
-          return ResponseEntity.ok("Insurance deleted successfully");
-     }
+    // UPDATE
+    @PutMapping("/{id}")
+    public ResponseEntity<InsuranceDTO> updateInsurance(
+            @PathVariable Long id,
+            @RequestParam Long vehicleId,
+            @Valid @RequestBody Insurance insurance) {
+        return ResponseEntity.ok(service.updateInsurance(id, insurance, vehicleId));
+    }
 
-     // ✅ GET /api/insurance/search?providerName=
-     @GetMapping("/search")
-     public ResponseEntity<List<InsuranceDTO>> searchByProviderName(@RequestParam String providerName) {
-          return ResponseEntity.ok(service.searchByProviderName(providerName));
-     }
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteInsurance(@PathVariable Long id) {
+        service.deleteInsurance(id);
+        return ResponseEntity.ok("Insurance deleted successfully");
+    }
 
-     // ✅ GET /api/insurance/filter/coverage?coverageType=
-     @GetMapping("/filter/coverage")
-     public ResponseEntity<List<InsuranceDTO>> filterByCoverageType(@RequestParam String coverageType) {
-          return ResponseEntity.ok(service.filterByCoverageType(coverageType));
-     }
+    // SEARCH by provider — filtered
+    @GetMapping("/search")
+    public ResponseEntity<List<InsuranceDTO>> searchByProviderName(
+            @RequestParam String providerName, Principal principal) {
+        return ResponseEntity.ok(service.searchByProviderByCompany(providerName, getCompanyVehicleIds(principal))); // 🆕
+    }
 
-     // ✅ GET /api/insurance/sort/premium?order=asc|desc
+    // FILTER by coverage — filtered
+    @GetMapping("/filter/coverage")
+    public ResponseEntity<List<InsuranceDTO>> filterByCoverageType(
+            @RequestParam String coverageType, Principal principal) {
+        return ResponseEntity.ok(service.filterByCoverageByCompany(coverageType, getCompanyVehicleIds(principal))); // 🆕
+    }
+
+    // SORT by premium — filtered
     @GetMapping("/sort/premium")
-    public ResponseEntity<List<InsuranceDTO>> sortByPremium(@RequestParam String order) {
-        return ResponseEntity.ok(service.sortByPremiumAmount(order));
+    public ResponseEntity<List<InsuranceDTO>> sortByPremium(
+            @RequestParam String order, Principal principal) {
+        return ResponseEntity.ok(service.sortByPremiumByCompany(order, getCompanyVehicleIds(principal))); // 🆕
     }
 }

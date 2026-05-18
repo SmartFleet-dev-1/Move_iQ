@@ -26,7 +26,6 @@ public class DriverService {
 
     private DriverDTO mapToDTO(Driver d) {
         DriverDTO dto = new DriverDTO();
-
         dto.setDriverId(d.getDriverId());
         dto.setDriverName(d.getDriverName());
         dto.setLicenseNumber(d.getLicenseNumber());
@@ -34,9 +33,10 @@ public class DriverService {
         dto.setExperienceYears(d.getExperienceYears());
         dto.setAddress(d.getAddress());
         dto.setAvailabilityStatus(d.getAvailabilityStatus());
-
         return dto;
     }
+
+    // ── Original methods (kept for tests) ──
 
     public DriverDTO addDriver(Driver driver) {
         if (driverRepository.existsByLicenseNumber(driver.getLicenseNumber())) {
@@ -46,40 +46,31 @@ public class DriverService {
     }
 
     public List<DriverDTO> getAllDrivers() {
-        return driverRepository.findAll()
-                .stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return driverRepository.findAll().stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     public DriverDTO getDriverById(Long id) {
-        Driver driver = driverRepository.findById(id)
+        Driver d = driverRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
-        return mapToDTO(driver);
+        return mapToDTO(d);
     }
 
     public DriverDTO updateDriver(Long id, Driver updated) {
         Driver existing = driverRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
-
         if (!existing.getLicenseNumber().equals(updated.getLicenseNumber())) {
             if (driverRepository.existsByLicenseNumber(updated.getLicenseNumber())) {
                 throw new DuplicateResourceException("licenseNumber already exists");
             }
         }
-
         existing.setDriverName(updated.getDriverName());
         existing.setLicenseNumber(updated.getLicenseNumber());
         existing.setPhoneNumber(updated.getPhoneNumber());
         existing.setExperienceYears(updated.getExperienceYears());
         existing.setAddress(updated.getAddress());
         existing.setAvailabilityStatus(updated.getAvailabilityStatus());
-
-        // preserve username if updating
-        if (updated.getUsername() != null) {
-            existing.setUsername(updated.getUsername());
-        }
-
+        if (updated.getUsername() != null) { existing.setUsername(updated.getUsername()); }
+        existing.setCompanyName(updated.getCompanyName());
         return mapToDTO(driverRepository.save(existing));
     }
 
@@ -90,40 +81,27 @@ public class DriverService {
     }
 
     public List<DriverDTO> searchByName(String name) {
-        return driverRepository.findByNameIgnoreCase(name)
-                .stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return driverRepository.findByNameIgnoreCase(name).stream()
+                .map(this::mapToDTO).collect(Collectors.toList());
     }
 
     public List<DriverDTO> filterByAvailability(String status) {
-        return driverRepository.findByAvailabilityStatus(status)
-                .stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return driverRepository.findByAvailabilityStatus(status).stream()
+                .map(this::mapToDTO).collect(Collectors.toList());
     }
 
     public List<DriverDTO> sortByExperience(String order) {
-        List<Driver> list;
-
-        if ("desc".equalsIgnoreCase(order)) {
-            list = driverRepository.findAllSortedByExperienceDesc();
-        } else {
-            list = driverRepository.findAllSortedByExperienceAsc();
-        }
-
-        return list.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        List<Driver> list = "desc".equalsIgnoreCase(order)
+                ? driverRepository.findAllSortedByExperienceDesc()
+                : driverRepository.findAllSortedByExperienceAsc();
+        return list.stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
-    // 🆕 Get unlinked DRIVER role accounts
-    public List<String> getUnlinkedDriverAccounts() {
-
+    // ✅ FIXED — filtered by company
+    public List<String> getUnlinkedDriverAccounts(String companyName) {
         List<User> driverUsers = userRepository.findByRole(Role.DRIVER);
 
-        List<String> linkedUsernames = driverRepository.findAll()
-                .stream()
+        List<String> linkedUsernames = driverRepository.findAll().stream()
                 .map(Driver::getUsername)
                 .filter(u -> u != null && !u.isEmpty())
                 .collect(Collectors.toList());
@@ -131,6 +109,38 @@ public class DriverService {
         return driverUsers.stream()
                 .map(User::getUsername)
                 .filter(u -> !linkedUsernames.contains(u))
+                .filter(u -> {
+                    // 🆕 Only show drivers from same company
+                    User user = userRepository.findByUsername(u).orElse(null);
+                    return user != null && companyName.equals(user.getCompanyName());
+                })
                 .collect(Collectors.toList());
+    }
+
+    // ── Company-filtered methods ──
+
+    public List<DriverDTO> getAllDriversByCompany(String companyName) {
+        return driverRepository.findByCompanyName(companyName).stream()
+                .map(this::mapToDTO).collect(Collectors.toList());
+    }
+
+    public List<DriverDTO> searchByNameByCompany(String name, String companyName) {
+        return driverRepository.findByNameIgnoreCase(name).stream()
+                .filter(d -> companyName.equals(d.getCompanyName()))
+                .map(this::mapToDTO).collect(Collectors.toList());
+    }
+
+    public List<DriverDTO> filterByAvailabilityByCompany(String status, String companyName) {
+        return driverRepository.findByAvailabilityStatus(status).stream()
+                .filter(d -> companyName.equals(d.getCompanyName()))
+                .map(this::mapToDTO).collect(Collectors.toList());
+    }
+
+    public List<DriverDTO> sortByExperienceByCompany(String order, String companyName) {
+        List<Driver> list = "desc".equalsIgnoreCase(order)
+                ? driverRepository.findAllSortedByExperienceDesc()
+                : driverRepository.findAllSortedByExperienceAsc();
+        return list.stream().filter(d -> companyName.equals(d.getCompanyName()))
+                .map(this::mapToDTO).collect(Collectors.toList());
     }
 }

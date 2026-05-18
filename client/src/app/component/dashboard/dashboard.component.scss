@@ -686,3 +686,192 @@
     margin-left: 0;
   }
 }
+/* ══════════════════════════════════════
+   🆕 BACKGROUND GRAPHICS
+   ══════════════════════════════════════ */
+
+.fleet-dashboard::before {
+  content: '';
+  position: fixed;
+  top: 10%;
+  right: 5%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 197, 94, 0.04);
+  z-index: 0;
+  pointer-events: none;
+  animation: radarSoft 5s ease-out infinite;
+}
+
+.fleet-dashboard::after {
+  content: '';
+  position: fixed;
+  bottom: 15%;
+  left: 8%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.03);
+  z-index: 0;
+  pointer-events: none;
+  animation: radarSoft 5s ease-out 2.5s infinite;
+}
+
+/* Stat card glow on hover */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.30), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Animated stat number */
+.stat-number {
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover .stat-number {
+  transform: scale(1.08);
+  text-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+}
+
+/* Animated stat bar */
+.stat-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.20), transparent);
+  animation: barShimmer 3s ease-in-out infinite;
+}
+
+/* Welcome banner truck glow */
+.mini-truck svg {
+  filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.15));
+}
+
+/* Logo mark pulse */
+.logo-mark {
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+/* Action card shimmer */
+.action-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.03), transparent);
+  transform: skewX(-18deg);
+  transition: 0.6s;
+}
+
+.action-card:hover::after {
+  left: 140%;
+}
+
+/* Action icon pulse on hover */
+.action-card:hover .action-icon {
+  animation: iconBounce 0.5s ease;
+}
+
+/* Alert card glow */
+.alert-maintenance:hover {
+  border-left-color: #fbbf24;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18), -4px 0 16px rgba(245, 158, 11, 0.08);
+}
+
+.alert-insurance:hover {
+  border-left-color: #f87171;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18), -4px 0 16px rgba(239, 68, 68, 0.08);
+}
+
+/* Live chip enhanced */
+.live-chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.live-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.12), transparent);
+  animation: chipSweep 3s ease-in-out infinite;
+}
+
+/* Welcome banner enhanced */
+.welcome-banner::after {
+  content: '📡';
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-size: 16px;
+  opacity: 0.08;
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+/* Section title accent */
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green-border), transparent);
+  margin-left: 14px;
+}
+
+@keyframes radarSoft {
+  0% { transform: scale(0.6); opacity: 0.3; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes barShimmer {
+  0% { left: -100%; }
+  50% { left: 140%; }
+  100% { left: 140%; }
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(34, 197, 94, 0.25); }
+  50% { box-shadow: 0 4px 28px rgba(34, 197, 94, 0.40), 0 0 50px rgba(34, 197, 94, 0.08); }
+}
+
+@keyframes iconBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes chipSweep {
+  0% { left: -100%; }
+  50% { left: 140%; }
+  100% { left: 140%; }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}

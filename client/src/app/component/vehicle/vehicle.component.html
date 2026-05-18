@@ -215,7 +215,7 @@
             <option value="">-- No Driver --</option>
 
             <option
-              *ngFor="let driver of drivers"
+              *ngFor="let driver of getAvailableDrivers()"
               [value]="driver.driverId">
               {{ driver.driverName }}
               ({{ driver.availabilityStatus }})

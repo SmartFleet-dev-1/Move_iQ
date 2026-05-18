@@ -14,18 +14,18 @@ import com.edutech.entity.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-     // ✅ Find user by username
      @Query("SELECT u FROM User u WHERE u.username = :username")
      Optional<User> findByUsername(@Param("username") String username);
 
-     // ✅ Check if username exists
      @Query("SELECT CASE WHEN COUNT(u) > 0 THEN true ELSE false END FROM User u WHERE u.username = :username")
      boolean existsByUsername(@Param("username") String username);
 
-     // ✅ FIXED: Removed invalid roles join
      @Query("SELECT u FROM User u WHERE u.username = :username")
      Optional<User> findByUsernameWithRoles(@Param("username") String username);
 
      List<User> findByRole(Role role);
 
+     // 🆕 Get all unique company names (for driver registration dropdown)
+     @Query("SELECT DISTINCT u.companyName FROM User u WHERE u.role = 'ADMIN' AND u.companyName IS NOT NULL AND u.companyName <> ''")
+     List<String> findDistinctCompanyNames();
 }

@@ -10,6 +10,7 @@
 /home/coder/app/server/src/main/java/com/edutech/dto/CaptchaResponse.java
 /home/coder/app/server/src/main/java/com/edutech/controller/DriverPortalController.java
 /home/coder/app/server/src/main/java/com/edutech/service/DriverService.java
+/home/coder/app/server/src/main/java/com/edutech/controller/PaymentController.java
 /home/coder/app/server/src/main/java/com/edutech/dto/LoginRequest.java
 /home/coder/app/server/src/main/java/com/edutech/util/JwtUtil.java
 /home/coder/app/server/src/main/java/com/edutech/repository/UserRepository.java

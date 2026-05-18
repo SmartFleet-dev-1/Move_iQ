@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { HttpService } from '../../../services/http.service';
 
 @Component({
@@ -24,16 +23,7 @@ export class DriverComponent implements OnInit {
   searchName: string = '';
   filterStatus: string = '';
 
-  // Popup
-  showPopup: boolean = false;
-  popupUsername: string = '';
-  popupPassword: string = '';
-  popupEmail: string = '';
-  popupError: string = '';
-  popupLoading: boolean = false;
-  pendingDriverPayload: any = null;
-
-  // Link existing
+  // 🆕 Link registered driver
   unlinkedAccounts: string[] = [];
   selectedExisting: string = '';
 
@@ -43,8 +33,7 @@ export class DriverComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private httpService: HttpService,
-    private http: HttpClient
+    private httpService: HttpService
   ) {}
 
   ngOnInit(): void {
@@ -58,6 +47,7 @@ export class DriverComponent implements OnInit {
     });
 
     this.loadDrivers();
+    this.loadUnlinkedAccounts();
   }
 
   loadDrivers(): void {
@@ -84,6 +74,13 @@ export class DriverComponent implements OnInit {
     });
   }
 
+  // 🆕 When admin selects a driver from dropdown
+  onDriverSelected(): void {
+    if (this.selectedExisting) {
+      this.triggerToast('✅ ' + this.selectedExisting + ' selected — now fill in profile details below');
+    }
+  }
+
   saveDriver(): void {
     this.submitted = true;
     this.successMessage = '';
@@ -94,156 +91,52 @@ export class DriverComponent implements OnInit {
       return;
     }
 
-    const driverPayload = {
+    const driverPayload: any = {
       driverName: this.driverForm.value.driverName,
       licenseNumber: this.driverForm.value.licenseNumber,
       phoneNumber: this.driverForm.value.phoneNumber,
       experienceYears: Number(this.driverForm.value.experienceYears),
       address: this.driverForm.value.address,
-      availabilityStatus: this.driverForm.value.availabilityStatus,
-      username: null as string | null
+      availabilityStatus: this.driverForm.value.availabilityStatus
     };
 
     if (this.editing && this.editingId !== null) {
+      // ── UPDATE ──
       this.httpService.updateDriver(this.editingId, driverPayload).subscribe({
         next: () => {
           this.successMessage = 'Driver updated successfully!';
           this.resetForm();
           this.loadDrivers();
+          this.loadUnlinkedAccounts();
         },
         error: (error: any) => {
-          console.error('Update driver error:', error);
           this.errorMessage = this.extractErrorMessage(error, 'Failed to update driver.');
         }
       });
     } else {
-      // ADD flow — show popup
-      this.pendingDriverPayload = driverPayload;
-      this.popupUsername = '';
-      this.popupPassword = '';
-      this.popupEmail = '';
-      this.popupError = '';
-      this.popupLoading = false;
-      this.selectedExisting = '';
-      this.loadUnlinkedAccounts();
-      this.showPopup = true;
-    }
-  }
-
-  // OPTION 1: Link existing registered driver
-  linkExistingAccount(): void {
-    if (!this.selectedExisting) {
-      this.popupError = 'Please select a driver account.';
-      return;
-    }
-
-    this.popupLoading = true;
-    this.popupError = '';
-
-    this.pendingDriverPayload.username = this.selectedExisting;
-
-    this.httpService.addDriver(this.pendingDriverPayload).subscribe({
-      next: () => {
-        const name = this.pendingDriverPayload.driverName;
-        this.showPopup = false;
-        this.popupLoading = false;
-        this.triggerToast('✅ ' + name + ' linked to existing account: ' + this.selectedExisting);
-        this.resetForm();
-        this.loadDrivers();
-      },
-      error: (error: any) => {
-        this.popupLoading = false;
-        this.popupError = this.extractErrorMessage(error, 'Failed to add driver.');
+      // ── ADD ──
+      // 🆕 Link selected registered driver username
+      if (this.selectedExisting) {
+        driverPayload.username = this.selectedExisting;
       }
-    });
-  }
 
-  // OPTION 2: Create new account + save driver — FIXED with serverName
-  confirmCredentials(): void {
-    const uname = this.popupUsername.trim();
-    const pass = this.popupPassword.trim();
-    const email = this.popupEmail.trim();
-
-    if (!uname || !pass) {
-      this.popupError = 'Please fill both username and password.';
-      return;
-    }
-
-    if (pass.length < 4) {
-      this.popupError = 'Password must be at least 4 characters.';
-      return;
-    }
-
-    if (!email) {
-      this.popupError = 'Please enter an email address.';
-      return;
-    }
-
-    this.popupLoading = true;
-    this.popupError = '';
-
-    const userPayload = {
-      username: uname,
-      password: pass,
-      email: email,
-      role: 'DRIVER'
-    };
-
-    // 🆕 FIXED — using serverName instead of hardcoded path
-    this.http.post(`${this.httpService.serverName}/api/auth/register`, userPayload).subscribe({
-      next: () => {
-        this.pendingDriverPayload.username = uname;
-
-        this.httpService.addDriver(this.pendingDriverPayload).subscribe({
-          next: () => {
-            const name = this.pendingDriverPayload.driverName;
-            this.showPopup = false;
-            this.popupLoading = false;
-            this.triggerToast('✅ ' + name + ' can now login with his credentials');
-            this.resetForm();
-            this.loadDrivers();
-          },
-          error: (error: any) => {
-            this.popupLoading = false;
-            this.popupError = this.extractErrorMessage(error, 'Failed to add driver.');
+      this.httpService.addDriver(driverPayload).subscribe({
+        next: () => {
+          const name = driverPayload.driverName;
+          if (this.selectedExisting) {
+            this.triggerToast('✅ ' + name + ' added & linked to ' + this.selectedExisting);
+          } else {
+            this.successMessage = 'Driver added successfully!';
           }
-        });
-      },
-      error: (error: any) => {
-        this.popupLoading = false;
-        this.popupError = this.extractErrorMessage(error, 'Username/email already taken or registration failed.');
-      }
-    });
-  }
-
-  // OPTION 3: Skip
-  skipCredentials(): void {
-    this.popupLoading = true;
-
-    this.httpService.addDriver(this.pendingDriverPayload).subscribe({
-      next: () => {
-        this.showPopup = false;
-        this.popupLoading = false;
-        this.successMessage = 'Driver added successfully (no login account created).';
-        this.resetForm();
-        this.loadDrivers();
-      },
-      error: (error: any) => {
-        this.showPopup = false;
-        this.popupLoading = false;
-        this.errorMessage = this.extractErrorMessage(error, 'Failed to add driver.');
-      }
-    });
-  }
-
-  triggerToast(message: string): void {
-    this.toastMessage = message;
-    this.showToast = true;
-
-    setTimeout(() => {
-      this.showToast = false;
-      this.toastMessage = '';
-    }, 3000);
+          this.resetForm();
+          this.loadDrivers();
+          this.loadUnlinkedAccounts();
+        },
+        error: (error: any) => {
+          this.errorMessage = this.extractErrorMessage(error, 'Failed to add driver.');
+        }
+      });
+    }
   }
 
   editDriver(driver: any): void {
@@ -282,6 +175,7 @@ export class DriverComponent implements OnInit {
       next: () => {
         this.successMessage = 'Driver deleted successfully!';
         this.loadDrivers();
+        this.loadUnlinkedAccounts();
       },
       error: (error: any) => {
         this.errorMessage = this.extractErrorMessage(error, 'Failed to delete driver.');
@@ -324,7 +218,7 @@ export class DriverComponent implements OnInit {
       },
       error: (error: any) => {
         this.drivers = [];
-        this.errorMessage = this.extractErrorMessage(error, 'No drivers found for selected availability.');
+        this.errorMessage = this.extractErrorMessage(error, 'No drivers found.');
       }
     });
   }
@@ -364,13 +258,23 @@ export class DriverComponent implements OnInit {
     this.submitted = false;
     this.editing = false;
     this.editingId = null;
-    this.pendingDriverPayload = null;
+    this.selectedExisting = '';
   }
 
   cancelEdit(): void {
     this.resetForm();
     this.successMessage = '';
     this.errorMessage = '';
+  }
+
+  triggerToast(message: string): void {
+    this.toastMessage = message;
+    this.showToast = true;
+
+    setTimeout(() => {
+      this.showToast = false;
+      this.toastMessage = '';
+    }, 3000);
   }
 
   isInvalid(controlName: string): boolean {

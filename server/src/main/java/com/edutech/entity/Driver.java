@@ -30,64 +30,27 @@ public class Driver {
      @NotBlank
      private String availabilityStatus;
 
-     // 🆕 Links this Driver record to a registered DRIVER user account
      private String username;
+     private String companyName; // 🆕
 
-     public Driver() {
-     }
-
-     public Driver(Long driverId, @NotBlank String driverName, @NotBlank String licenseNumber,
-               @NotBlank @Pattern(regexp = "\\d{10}") String phoneNumber, @Min(0) int experienceYears,
-               @NotBlank String address, @NotBlank String availabilityStatus) {
-          this.driverId = driverId;
-          this.driverName = driverName;
-          this.licenseNumber = licenseNumber;
-          this.phoneNumber = phoneNumber;
-          this.experienceYears = experienceYears;
-          this.address = address;
-          this.availabilityStatus = availabilityStatus;
-     }
-
-     public Driver(@NotBlank String driverName, @NotBlank String licenseNumber,
-               @NotBlank @Pattern(regexp = "\\d{10}") String phoneNumber, @Min(0) int experienceYears,
-               @NotBlank String address, @NotBlank String availabilityStatus) {
-          this.driverName = driverName;
-          this.licenseNumber = licenseNumber;
-          this.phoneNumber = phoneNumber;
-          this.experienceYears = experienceYears;
-          this.address = address;
-          this.availabilityStatus = availabilityStatus;
-     }
+     public Driver() {}
 
      public Long getDriverId() { return driverId; }
      public void setDriverId(Long driverId) { this.driverId = driverId; }
-
      public String getDriverName() { return driverName; }
      public void setDriverName(String driverName) { this.driverName = driverName; }
-
      public String getLicenseNumber() { return licenseNumber; }
      public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
-
      public String getPhoneNumber() { return phoneNumber; }
      public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
-
      public int getExperienceYears() { return experienceYears; }
      public void setExperienceYears(int experienceYears) { this.experienceYears = experienceYears; }
-
      public String getAddress() { return address; }
      public void setAddress(String address) { this.address = address; }
-
      public String getAvailabilityStatus() { return availabilityStatus; }
-     public void setAvailabilityStatus(String availabilityStatus) { this.availabilityStatus = availabilityStatus; }
-
-     // 🆕
+     public void setAvailabilityStatus(String s) { this.availabilityStatus = s; }
      public String getUsername() { return username; }
      public void setUsername(String username) { this.username = username; }
-
-     @Override
-     public String toString() {
-          return "Driver [driverId=" + driverId + ", driverName=" + driverName + ", licenseNumber=" + licenseNumber
-                    + ", phoneNumber=" + phoneNumber + ", experienceYears=" + experienceYears + ", address=" + address
-                    + ", availabilityStatus=" + availabilityStatus + ", username=" + username + "]";
-     }
+     public String getCompanyName() { return companyName; }                    // 🆕
+     public void setCompanyName(String companyName) { this.companyName = companyName; } // 🆕
 }

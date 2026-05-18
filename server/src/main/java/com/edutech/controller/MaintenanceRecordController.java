@@ -1,98 +1,102 @@
 package com.edutech.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.edutech.dto.MaintenanceRecordDTO;
 import com.edutech.entity.MaintenanceRecord;
 import com.edutech.service.MaintenanceRecordService;
+import com.edutech.service.UserService;
+import com.edutech.service.VehicleService;
 
 import javax.validation.Valid;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/maintenance")
 @CrossOrigin("*")
 public class MaintenanceRecordController {
 
-     // Add the required code here!
-     @Autowired
-     private MaintenanceRecordService service;
+    @Autowired
+    private MaintenanceRecordService service;
 
-     // ✅ POST /api/maintenance?vehicleId=
-     @PostMapping
-     public ResponseEntity<MaintenanceRecordDTO> addRecord(
-               @RequestParam Long vehicleId,
-               @Valid @RequestBody MaintenanceRecord record) {
+    @Autowired
+    private UserService userService; // 🆕
 
-          return ResponseEntity.status(201)
-                    .body(service.addRecord(record, vehicleId));
-     }
+    @Autowired
+    private VehicleService vehicleService; // 🆕
 
-     // ✅ GET /api/maintenance
-     @GetMapping
-     public ResponseEntity<List<MaintenanceRecordDTO>> getAllRecords() {
-          return ResponseEntity.ok(service.getAllRecords());
-     }
+    // 🆕 Helper — get vehicle IDs belonging to this admin's company
+    private Set<Long> getCompanyVehicleIds(Principal principal) {
+        String companyName = userService.getCompanyForUser(principal.getName());
+        return vehicleService.getVehicleIdsByCompany(companyName);
+    }
 
-     // ✅ GET /api/maintenance/{id}
-     @GetMapping("/{id}")
-     public ResponseEntity<MaintenanceRecordDTO> getRecordById(@PathVariable Long id) {
-          return ResponseEntity.ok(service.getRecordById(id));
-     }
+    // POST
+    @PostMapping
+    public ResponseEntity<MaintenanceRecordDTO> addRecord(
+            @RequestParam Long vehicleId,
+            @Valid @RequestBody MaintenanceRecord record) {
+        return ResponseEntity.status(201).body(service.addRecord(record, vehicleId));
+    }
 
-     // ✅ PUT /api/maintenance/{id}?vehicleId=
-     @PutMapping("/{id}")
-     public ResponseEntity<MaintenanceRecordDTO> updateRecord(
-               @PathVariable Long id,
-               @RequestParam Long vehicleId,
-               @Valid @RequestBody MaintenanceRecord record) {
+    // GET all — filtered by company
+    @GetMapping
+    public ResponseEntity<List<MaintenanceRecordDTO>> getAllRecords(Principal principal) {
+        return ResponseEntity.ok(service.getAllRecordsByCompany(getCompanyVehicleIds(principal))); // 🆕
+    }
 
-          return ResponseEntity.ok(service.updateRecord(id, record, vehicleId));
-     }
+    // GET by id
+    @GetMapping("/{id}")
+    public ResponseEntity<MaintenanceRecordDTO> getRecordById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getRecordById(id));
+    }
 
-     // ✅ DELETE /api/maintenance/{id}
-     @DeleteMapping("/{id}")
-     public ResponseEntity<String> deleteRecord(@PathVariable Long id) {
-          service.deleteRecord(id);
-          return ResponseEntity.ok("Maintenance record deleted successfully");
-     }
+    // UPDATE
+    @PutMapping("/{id}")
+    public ResponseEntity<MaintenanceRecordDTO> updateRecord(
+            @PathVariable Long id,
+            @RequestParam Long vehicleId,
+            @Valid @RequestBody MaintenanceRecord record) {
+        return ResponseEntity.ok(service.updateRecord(id, record, vehicleId));
+    }
 
-     // ✅ GET /api/maintenance/search?serviceType=
-     @GetMapping("/search")
-     public ResponseEntity<List<MaintenanceRecordDTO>> searchByServiceType(
-               @RequestParam String serviceType) {
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteRecord(@PathVariable Long id) {
+        service.deleteRecord(id);
+        return ResponseEntity.ok("Maintenance record deleted successfully");
+    }
 
-          return ResponseEntity.ok(service.searchByServiceType(serviceType));
-     }
+    // SEARCH by type — filtered
+    @GetMapping("/search")
+    public ResponseEntity<List<MaintenanceRecordDTO>> searchByServiceType(
+            @RequestParam String serviceType, Principal principal) {
+        return ResponseEntity.ok(service.searchByServiceTypeByCompany(serviceType, getCompanyVehicleIds(principal))); // 🆕
+    }
 
-     // ✅ GET /api/maintenance/filter/date?date=
-     @GetMapping("/filter/date")
-     public ResponseEntity<List<MaintenanceRecordDTO>> filterByDate(
-               @RequestParam String date) {
+    // FILTER by date — filtered
+    @GetMapping("/filter/date")
+    public ResponseEntity<List<MaintenanceRecordDTO>> filterByDate(
+            @RequestParam String date, Principal principal) {
+        return ResponseEntity.ok(service.filterByServiceDateByCompany(
+                LocalDate.parse(date), getCompanyVehicleIds(principal))); // 🆕
+    }
 
-          return ResponseEntity.ok(
-                    service.filterByServiceDate(LocalDate.parse(date)));
-     }
+    // SORT by cost — filtered
+    @GetMapping("/sort/cost")
+    public ResponseEntity<List<MaintenanceRecordDTO>> sortByCost(
+            @RequestParam String order, Principal principal) {
+        return ResponseEntity.ok(service.sortByServiceCostByCompany(order, getCompanyVehicleIds(principal))); // 🆕
+    }
 
-     // ✅ GET /api/maintenance/sort/cost?order=asc|desc
-     @GetMapping("/sort/cost")
-     public ResponseEntity<List<MaintenanceRecordDTO>> sortByCost(
-               @RequestParam String order) {
-
-          return ResponseEntity.ok(service.sortByServiceCost(order));
-     }
-
-     // ✅ GET /api/maintenance/vehicle/{vehicleId}
-     @GetMapping("/vehicle/{vehicleId}")
-     public ResponseEntity<List<MaintenanceRecordDTO>> getRecordsByVehicle(
-               @PathVariable Long vehicleId) {
-
-          return ResponseEntity.ok(service.getRecordsByVehicle(vehicleId));
-     }
+    // GET by vehicle
+    @GetMapping("/vehicle/{vehicleId}")
+    public ResponseEntity<List<MaintenanceRecordDTO>> getRecordsByVehicle(@PathVariable Long vehicleId) {
+        return ResponseEntity.ok(service.getRecordsByVehicle(vehicleId));
+    }
 }

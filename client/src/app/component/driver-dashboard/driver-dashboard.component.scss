@@ -909,3 +909,148 @@
     grid-template-columns: 1fr;
   }
 }
+/* ══════════════════════════════════════
+   🆕 BACKGROUND GRAPHICS
+   ══════════════════════════════════════ */
+
+.driver-dashboard::before {
+  content: '';
+  position: fixed;
+  top: 15%;
+  right: 5%;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 197, 94, 0.04);
+  z-index: 0;
+  pointer-events: none;
+  animation: radarDriver 5s ease-out infinite;
+}
+
+.driver-dashboard::after {
+  content: '';
+  position: fixed;
+  bottom: 20%;
+  left: 8%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.03);
+  z-index: 0;
+  pointer-events: none;
+  animation: radarDriver 5s ease-out 2.5s infinite;
+}
+
+/* Status card glow line */
+.status-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.25), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.status-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-card:hover::before {
+  opacity: 1;
+}
+
+.status-card:hover .status-icon {
+  animation: iconPop 0.4s ease;
+}
+
+/* Detail card hover glow */
+.detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.20), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.detail-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-card:hover::before {
+  opacity: 1;
+}
+
+/* QI item hover */
+.qi-item:hover .qi-icon {
+  animation: iconPop 0.4s ease;
+}
+
+/* Section title accent line */
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green-border), transparent);
+  margin-left: 14px;
+}
+
+/* Welcome banner extra */
+.welcome-banner::after {
+  content: '🚛';
+  position: absolute;
+  bottom: 12px;
+  right: 28px;
+  font-size: 28px;
+  opacity: 0.04;
+  animation: floatTruck 4s ease-in-out infinite;
+}
+
+/* Live chip shimmer */
+.live-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.12), transparent);
+  animation: chipGlow 3s ease-in-out infinite;
+}
+
+.live-chip {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes radarDriver {
+  0% { transform: scale(0.6); opacity: 0.3; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes iconPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatTruck {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-4px) translateX(3px); }
+}
+
+@keyframes chipGlow {
+  0% { left: -100%; }
+  50% { left: 140%; }
+  100% { left: 140%; }
+}

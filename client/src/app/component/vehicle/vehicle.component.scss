@@ -507,3 +507,119 @@ select.form-control {
     border-radius: 11px;
   }
 }
+/* ══════════════════════════════════════
+   🆕 GRAPHICS & POLISH
+   ══════════════════════════════════════ */
+
+.vehicle-page::before {
+  content: '';
+  position: fixed;
+  top: 8%;
+  right: 4%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(25, 135, 84, 0.04), transparent 70%);
+  pointer-events: none;
+  animation: softPulse 6s ease-in-out infinite;
+}
+
+.vehicle-page::after {
+  content: '🚚';
+  position: fixed;
+  bottom: 8%;
+  right: 6%;
+  font-size: 60px;
+  opacity: 0.03;
+  pointer-events: none;
+  animation: truckDrift 8s ease-in-out infinite;
+}
+
+.header-icon {
+  animation: headerGlow 3s ease-in-out infinite;
+}
+
+.glass-card {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  box-shadow:
+    0 22px 44px rgba(15, 23, 42, 0.10),
+    0 4px 14px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(25, 135, 84, 0.20), rgba(13, 110, 253, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.vehicle-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.vehicle-table tbody tr:hover {
+  background: #f0f7ff;
+  transform: scale(1.002);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.status-badge {
+  transition: all 0.2s ease;
+}
+
+.status-badge:hover {
+  transform: scale(1.08);
+}
+
+.btn-primary-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(-18deg);
+  transition: 0.5s;
+}
+
+.btn-primary-dark:hover::before {
+  left: 140%;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes truckDrift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -5px); }
+  50% { transform: translate(-5px, 3px); }
+  75% { transform: translate(8px, -3px); }
+}
+
+@keyframes headerGlow {
+  0%, 100% { box-shadow: 0 12px 24px rgba(25, 135, 84, 0.24); }
+  50% { box-shadow: 0 12px 32px rgba(25, 135, 84, 0.35), 0 0 50px rgba(25, 135, 84, 0.06); }
+}

@@ -488,4 +488,115 @@ select.form-control {
     border-radius: 11px;
   }
 }
+/* ══════════════════════════════════════
+   🆕 GRAPHICS & POLISH
+   ══════════════════════════════════════ */
 
+.maintenance-page::before {
+  content: '';
+  position: fixed;
+  top: 12%;
+  left: 6%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(111, 66, 193, 0.04), transparent 70%);
+  pointer-events: none;
+  animation: softPulseM 6s ease-in-out infinite;
+}
+
+.maintenance-page::after {
+  content: '⚙️';
+  position: fixed;
+  bottom: 10%;
+  right: 5%;
+  font-size: 55px;
+  opacity: 0.03;
+  pointer-events: none;
+  animation: gearSpin 20s linear infinite;
+}
+
+.header-icon {
+  animation: headerGlowM 3s ease-in-out infinite;
+}
+
+.glass-card {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.10), 0 4px 14px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(111, 66, 193, 0.20), rgba(253, 126, 20, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.maintenance-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.maintenance-table tbody tr:hover {
+  background: #faf8ff;
+  transform: scale(1.002);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.upcoming-badge {
+  animation: badgePulseM 2s ease-in-out infinite;
+}
+
+.btn-primary-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(-18deg);
+  transition: 0.5s;
+}
+
+.btn-primary-dark:hover::before {
+  left: 140%;
+}
+
+@keyframes softPulseM {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes gearSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes headerGlowM {
+  0%, 100% { box-shadow: 0 12px 24px rgba(111, 66, 193, 0.25); }
+  50% { box-shadow: 0 12px 32px rgba(111, 66, 193, 0.38), 0 0 50px rgba(111, 66, 193, 0.06); }
+}
+
+@keyframes badgePulseM {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 193, 7, 0); }
+  50% { box-shadow: 0 0 10px rgba(255, 193, 7, 0.20); }
+}

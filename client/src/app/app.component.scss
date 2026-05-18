@@ -265,3 +265,146 @@
     font-size: 25px;
   }
 }
+/* ══════════════════════════════════════
+   🆕 SIDEBAR ENHANCEMENTS
+   ══════════════════════════════════════ */
+
+.sidebar {
+  position: relative;
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(14, 165, 233, 0.25),
+    rgba(34, 197, 94, 0.15),
+    transparent
+  );
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(14, 165, 233, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.brand-icon {
+  animation: brandPulse 3s ease-in-out infinite;
+}
+
+.nav-menu a {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-menu a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #0ea5e9, #22c55e);
+  border-radius: 0 4px 4px 0;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+  transform: scaleY(1);
+}
+
+.nav-menu a.active {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.14),
+    rgba(14, 165, 233, 0.04)
+  );
+}
+
+/* Topbar shimmer */
+.topbar {
+  position: relative;
+}
+
+.topbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(14, 165, 233, 0.20),
+    rgba(34, 197, 94, 0.15),
+    transparent
+  );
+}
+
+.topbar-metrics span {
+  transition: all 0.25s ease;
+}
+
+.topbar-metrics span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.30);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.10);
+}
+
+/* System status shimmer */
+.system-status {
+  position: relative;
+  overflow: hidden;
+}
+
+.system-status::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 197, 94, 0.08),
+    transparent
+  );
+  animation: statusSweep 4s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════
+   🆕 KEYFRAMES
+   ══════════════════════════════════════ */
+
+@keyframes brandPulse {
+  0%, 100% {
+    box-shadow: 0 0 28px rgba(14, 165, 233, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(14, 165, 233, 0.50),
+                0 0 60px rgba(14, 165, 233, 0.10);
+  }
+}
+
+@keyframes statusSweep {
+  0% { left: -100%; }
+  50% { left: 140%; }
+  100% { left: 140%; }
+}
