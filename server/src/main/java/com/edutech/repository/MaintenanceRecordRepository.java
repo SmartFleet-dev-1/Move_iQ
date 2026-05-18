@@ -35,4 +35,6 @@ public interface MaintenanceRecordRepository extends JpaRepository<MaintenanceRe
      // Validate: service date must not be in the future
      @Query("SELECT CASE WHEN COUNT(m) > 0 THEN true ELSE false END FROM MaintenanceRecord m WHERE m.maintenanceId = :id AND m.serviceDate > CURRENT_DATE")
      boolean isServiceDateInFuture(@Param("id") Long id);
+
+     List<MaintenanceRecord> findByVehicleVehicleIdOrderByServiceDateDesc(Long vehicleId);
 }

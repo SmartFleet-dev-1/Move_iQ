@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpService } from '../../../services/http.service';
@@ -19,6 +18,7 @@ export class VehicleComponent implements OnInit {
   submitted: boolean = false;
   editing: boolean = false;
   editingId: number | null = null;
+  editingDriverId: number | null = null;
 
   successMessage: string = '';
   errorMessage: string = '';
@@ -41,7 +41,8 @@ export class VehicleComponent implements OnInit {
       manufacturingYear: ['', [Validators.required, Validators.min(1900), Validators.max(2100)]],
       fuelType: ['', Validators.required],
       mileage: [0, [Validators.required, Validators.min(0)]],
-      status: ['Active', Validators.required]
+      status: ['Active', Validators.required],
+      driverId: ['']
     });
 
     this.loadVehicles();
@@ -80,7 +81,9 @@ export class VehicleComponent implements OnInit {
       return;
     }
 
-    const vehiclePayload = {
+    const driverIdValue = this.vehicleForm.value.driverId;
+
+    const vehiclePayload: any = {
       vehicleNumber: this.vehicleForm.value.vehicleNumber,
       vehicleType: this.vehicleForm.value.vehicleType,
       brand: this.vehicleForm.value.brand,
@@ -91,23 +94,71 @@ export class VehicleComponent implements OnInit {
       status: this.vehicleForm.value.status
     };
 
+    console.log('Vehicle payload:', vehiclePayload);
+    console.log('Driver ID to assign:', driverIdValue);
+
     if (this.editing && this.editingId !== null) {
+
+      // ── UPDATE VEHICLE ──
       this.httpService.updateVehicle(this.editingId, vehiclePayload).subscribe({
         next: () => {
-          this.successMessage = 'Vehicle updated successfully!';
-          this.resetForm();
-          this.loadVehicles();
+
+          if (driverIdValue) {
+            this.httpService.assignDriver(this.editingId!, Number(driverIdValue)).subscribe({
+              next: () => {
+                this.successMessage = 'Vehicle updated & driver assigned!';
+                this.resetForm();
+                this.loadVehicles();
+                this.loadDrivers();
+              },
+              error: (err: any) => {
+                console.error('Assign driver error:', err);
+                this.successMessage = 'Vehicle updated but driver assignment failed.';
+                this.resetForm();
+                this.loadVehicles();
+                this.loadDrivers();
+              }
+            });
+          } else {
+            this.successMessage = 'Vehicle updated successfully!';
+            this.resetForm();
+            this.loadVehicles();
+            this.loadDrivers();
+          }
         },
         error: (error: any) => {
           this.errorMessage = this.extractErrorMessage(error, 'Failed to update vehicle.');
         }
       });
+
     } else {
+
+      // ── ADD NEW VEHICLE ──
       this.httpService.addVehicle(vehiclePayload).subscribe({
-        next: () => {
-          this.successMessage = 'Vehicle added successfully!';
-          this.resetForm();
-          this.loadVehicles();
+        next: (savedVehicle: any) => {
+
+          if (driverIdValue && savedVehicle?.vehicleId) {
+            this.httpService.assignDriver(savedVehicle.vehicleId, Number(driverIdValue)).subscribe({
+              next: () => {
+                this.successMessage = 'Vehicle added & driver assigned!';
+                this.resetForm();
+                this.loadVehicles();
+                this.loadDrivers();
+              },
+              error: (err: any) => {
+                console.error('Assign driver error:', err);
+                this.successMessage = 'Vehicle added but driver assignment failed.';
+                this.resetForm();
+                this.loadVehicles();
+                this.loadDrivers();
+              }
+            });
+          } else {
+            this.successMessage = 'Vehicle added successfully!';
+            this.resetForm();
+            this.loadVehicles();
+            this.loadDrivers();
+          }
         },
         error: (error: any) => {
           this.errorMessage = this.extractErrorMessage(error, 'Failed to add vehicle.');
@@ -119,6 +170,7 @@ export class VehicleComponent implements OnInit {
   editVehicle(vehicle: any): void {
     this.editing = true;
     this.editingId = vehicle.vehicleId;
+    this.editingDriverId = vehicle.driverId ? vehicle.driverId : null;
     this.successMessage = '';
     this.errorMessage = '';
 
@@ -130,7 +182,8 @@ export class VehicleComponent implements OnInit {
       manufacturingYear: vehicle.manufacturingYear,
       fuelType: vehicle.fuelType,
       mileage: vehicle.mileage,
-      status: vehicle.status
+      status: vehicle.status,
+      driverId: vehicle.driverId ? vehicle.driverId : ''
     });
 
     window.scrollTo({
@@ -157,6 +210,7 @@ export class VehicleComponent implements OnInit {
       next: () => {
         this.successMessage = 'Vehicle deleted successfully!';
         this.loadVehicles();
+        this.loadDrivers();
       },
       error: (error: any) => {
         this.errorMessage = this.extractErrorMessage(error, 'Failed to delete vehicle.');
@@ -252,30 +306,6 @@ export class VehicleComponent implements OnInit {
     });
   }
 
-  assignDriverToVehicle(vehicleId: number, event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-
-    if (!vehicleId || !selectedValue) {
-      return;
-    }
-
-    const driverId = Number(selectedValue);
-
-    this.successMessage = '';
-    this.errorMessage = '';
-
-    this.httpService.assignDriver(vehicleId, driverId).subscribe({
-      next: () => {
-        this.successMessage = 'Driver assigned successfully!';
-        this.loadVehicles();
-        this.loadDrivers();
-      },
-      error: (error: any) => {
-        this.errorMessage = this.extractErrorMessage(error, 'Failed to assign driver.');
-      }
-    });
-  }
-
   resetFilters(): void {
     this.searchVehicleNumber = '';
     this.searchBrand = '';
@@ -294,12 +324,14 @@ export class VehicleComponent implements OnInit {
       manufacturingYear: '',
       fuelType: '',
       mileage: 0,
-      status: 'Active'
+      status: 'Active',
+      driverId: ''
     });
 
     this.submitted = false;
     this.editing = false;
     this.editingId = null;
+    this.editingDriverId = null;
   }
 
   cancelEdit(): void {
@@ -319,11 +351,10 @@ export class VehicleComponent implements OnInit {
   }
 
   getDriverName(vehicle: any): string {
-    if (!vehicle || !vehicle.driver) {
+    if (!vehicle || !vehicle.driverName) {
       return 'Not Assigned';
     }
-
-    return vehicle.driver.driverName || 'Not Assigned';
+    return vehicle.driverName;
   }
 
   getAvailableDrivers(): any[] {

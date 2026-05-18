@@ -1,0 +1,496 @@
+<div class="driver-dashboard">
+
+  <!-- ===== TOP NAV BAR ===== -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <div class="logo-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="20" width="30" height="18" rx="3" fill="#22c55e"/>
+          <rect x="34" y="24" width="12" height="14" rx="3" fill="#166534"/>
+          <circle cx="14" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="28" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="42" cy="40" r="4" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SmartFleet Pro</h1>
+        <p>Driver Portal</p>
+      </div>
+    </div>
+
+    <div class="top-bar-right">
+      <div class="live-chip">
+        <span class="pulse-dot"></span>
+        Online
+      </div>
+      <div class="driver-chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+        </svg>
+        {{ username }}
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== LOADING ===== -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="loader-spinner"></div>
+    <p>Loading your dashboard...</p>
+  </div>
+
+  <!-- ===== ERROR ===== -->
+  <div class="alert-error" *ngIf="errorMessage && !loading">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+    </svg>
+    {{ errorMessage }}
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div *ngIf="!loading && dashboard">
+
+    <!-- ===== WELCOME BANNER ===== -->
+    <section class="welcome-banner">
+      <div class="welcome-text">
+        <span class="greeting-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          Welcome back
+        </span>
+        <h2>Hello, {{ dashboard.profileLinked ? dashboard.driverName : username }}!</h2>
+        <p>{{ currentDate }} · {{ currentTime }}</p>
+      </div>
+      <div class="welcome-stats">
+        <div class="welcome-stat" *ngIf="dashboard.vehicleAssigned">
+          <span class="ws-value">{{ dashboard.vehicleNumber }}</span>
+          <span class="ws-label">My Vehicle</span>
+        </div>
+        <div class="welcome-stat" *ngIf="dashboard.hasMaintenanceRecords">
+          <span class="ws-value">{{ dashboard.totalMaintenanceRecords }}</span>
+          <span class="ws-label">Services</span>
+        </div>
+        <div class="welcome-stat">
+          <span class="ws-value" [class.ws-green]="dashboard.availabilityStatus === 'Available'">
+            {{ dashboard.profileLinked ? dashboard.availabilityStatus : 'Pending' }}
+          </span>
+          <span class="ws-label">Status</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOT LINKED WARNING ===== -->
+    <div class="alert-warning" *ngIf="!dashboard.profileLinked">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <div>
+        <strong>Profile Not Linked Yet</strong>
+        <p>Your account is not linked to a driver profile. Please contact the fleet admin to link your account.</p>
+      </div>
+    </div>
+
+    <!-- ===== STATUS CARDS ===== -->
+    <section class="status-section" *ngIf="dashboard.profileLinked">
+      <h3 class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        My Status
+      </h3>
+
+      <div class="status-grid">
+
+        <!-- Vehicle -->
+        <div class="status-card">
+          <div class="status-icon icon-vehicle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="status-info">
+            <span class="status-label">My Vehicle</span>
+            <span class="status-value" *ngIf="dashboard.vehicleAssigned">
+              {{ dashboard.vehicleNumber }}
+            </span>
+            <span class="status-value dim" *ngIf="!dashboard.vehicleAssigned">
+              No vehicle assigned
+            </span>
+          </div>
+          <div class="status-badge" [ngClass]="dashboard.vehicleAssigned ? 'badge-active' : 'badge-pending'">
+            {{ dashboard.vehicleAssigned ? dashboard.vehicleStatus : 'Pending' }}
+          </div>
+        </div>
+
+        <!-- License -->
+        <div class="status-card">
+          <div class="status-icon icon-license">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <line x1="6" y1="8" x2="18" y2="8"/>
+              <line x1="6" y1="12" x2="14" y2="12"/>
+              <line x1="6" y1="16" x2="10" y2="16"/>
+            </svg>
+          </div>
+          <div class="status-info">
+            <span class="status-label">License</span>
+            <span class="status-value">{{ dashboard.licenseNumber }}</span>
+          </div>
+          <div class="status-badge badge-active">Active</div>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="status-card">
+          <div class="status-icon icon-schedule">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+          </div>
+          <div class="status-info">
+            <span class="status-label">Next Service</span>
+            <span class="status-value" *ngIf="dashboard.nextServiceDate">
+              {{ dashboard.nextServiceDate }}
+            </span>
+            <span class="status-value dim" *ngIf="!dashboard.nextServiceDate">
+              No schedule yet
+            </span>
+          </div>
+          <div class="status-badge" [ngClass]="dashboard.hasMaintenanceRecords ? 'badge-active' : 'badge-none'">
+            {{ dashboard.hasMaintenanceRecords ? dashboard.totalMaintenanceRecords + ' records' : '—' }}
+          </div>
+        </div>
+
+        <!-- Insurance -->
+        <div class="status-card">
+          <div class="status-icon icon-shield">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="status-info">
+            <span class="status-label">Insurance</span>
+            <span class="status-value" *ngIf="dashboard.hasInsurance">
+              {{ dashboard.insuranceProvider }}
+            </span>
+            <span class="status-value dim" *ngIf="!dashboard.hasInsurance">
+              No policy found
+            </span>
+          </div>
+          <div class="status-badge" [ngClass]="dashboard.hasInsurance ? 'badge-active' : 'badge-none'">
+            {{ dashboard.hasInsurance ? dashboard.coverageType : '—' }}
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== VEHICLE + INSURANCE DETAILS (FULL WIDTH) ===== -->
+    <section class="details-section" *ngIf="dashboard.profileLinked && dashboard.vehicleAssigned">
+      <h3 class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        My Vehicle Details
+      </h3>
+
+      <div class="details-grid">
+
+        <!-- Vehicle Card -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <strong>Vehicle Info</strong>
+          </div>
+          <div class="detail-card-inner">
+            <div class="detail-row">
+              <span class="detail-label">Vehicle Number</span>
+              <span class="detail-value highlight">{{ dashboard.vehicleNumber }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Type</span>
+              <span class="detail-value">{{ dashboard.vehicleType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Brand & Model</span>
+              <span class="detail-value">{{ dashboard.brand }} {{ dashboard.model }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Year</span>
+              <span class="detail-value">{{ dashboard.manufacturingYear }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Fuel Type</span>
+              <span class="detail-value">{{ dashboard.fuelType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Mileage</span>
+              <span class="detail-value">{{ dashboard.mileage }} km</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Status</span>
+              <span class="detail-value">
+                <span class="active-dot" *ngIf="dashboard.vehicleStatus === 'Active'"></span>
+                {{ dashboard.vehicleStatus }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insurance Card (or placeholder) -->
+        <div class="detail-card" *ngIf="dashboard.hasInsurance">
+          <div class="detail-card-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <strong>Insurance Policy</strong>
+          </div>
+          <div class="detail-card-inner">
+            <div class="detail-row">
+              <span class="detail-label">Provider</span>
+              <span class="detail-value">{{ dashboard.insuranceProvider }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Policy Number</span>
+              <span class="detail-value highlight">{{ dashboard.policyNumber }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Coverage</span>
+              <span class="detail-value">{{ dashboard.coverageType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Valid From</span>
+              <span class="detail-value">{{ dashboard.insuranceStartDate }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Valid Until</span>
+              <span class="detail-value">{{ dashboard.insuranceEndDate }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Premium</span>
+              <span class="detail-value highlight">₹{{ dashboard.premiumAmount }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Insurance Placeholder -->
+        <div class="detail-card no-insurance-card" *ngIf="!dashboard.hasInsurance">
+          <div class="no-insurance-content">
+            <div class="no-ins-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h4>No Insurance Policy</h4>
+            <p>No insurance policy has been linked to your vehicle yet. Contact your fleet admin to add a policy.</p>
+            <div class="no-ins-checklist">
+              <div class="check-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Policy will appear here once admin adds it
+              </div>
+              <div class="check-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Coverage type, provider & expiry will be shown
+              </div>
+              <div class="check-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                You'll be notified before policy expires
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maintenance Card -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09"/>
+            </svg>
+            <strong>Maintenance Summary</strong>
+          </div>
+          <div class="detail-card-inner" *ngIf="dashboard.hasMaintenanceRecords">
+            <div class="detail-row">
+              <span class="detail-label">Total Records</span>
+              <span class="detail-value highlight">{{ dashboard.totalMaintenanceRecords }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Last Service Date</span>
+              <span class="detail-value">{{ dashboard.lastServiceDate }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Last Service Type</span>
+              <span class="detail-value">{{ dashboard.lastServiceType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Next Service Due</span>
+              <span class="detail-value" [class.highlight]="dashboard.nextServiceDate">
+                {{ dashboard.nextServiceDate || 'Not scheduled' }}
+              </span>
+            </div>
+          </div>
+          <div class="no-data-mini" *ngIf="!dashboard.hasMaintenanceRecords">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33"/>
+            </svg>
+            <p>No maintenance records yet</p>
+            <small>Records will appear after your first vehicle service</small>
+          </div>
+        </div>
+
+        <!-- Quick Info Card -->
+        <div class="detail-card quick-info-card">
+          <div class="detail-card-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <strong>Quick Info</strong>
+          </div>
+          <div class="quick-info-grid">
+            <div class="qi-item">
+              <div class="qi-icon qi-green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                </svg>
+              </div>
+              <div>
+                <span class="qi-label">Experience</span>
+                <span class="qi-value">{{ dashboard.experienceYears }} years</span>
+              </div>
+            </div>
+            <div class="qi-item">
+              <div class="qi-icon qi-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72"/>
+                </svg>
+              </div>
+              <div>
+                <span class="qi-label">Phone</span>
+                <span class="qi-value">{{ dashboard.phoneNumber }}</span>
+              </div>
+            </div>
+            <div class="qi-item">
+              <div class="qi-icon qi-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="qi-label">Address</span>
+                <span class="qi-value">{{ dashboard.address }}</span>
+              </div>
+            </div>
+            <div class="qi-item">
+              <div class="qi-icon qi-purple">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <line x1="6" y1="8" x2="18" y2="8"/>
+                  <line x1="6" y1="12" x2="14" y2="12"/>
+                </svg>
+              </div>
+              <div>
+                <span class="qi-label">License</span>
+                <span class="qi-value">{{ dashboard.licenseNumber }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== DRIVER PROFILE + TIPS ===== -->
+    <section class="info-section" *ngIf="dashboard.profileLinked">
+      <h3 class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+        </svg>
+        My Profile
+      </h3>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+          <div class="info-card-inner">
+            <div class="info-row">
+              <span class="info-label">Full Name</span>
+              <span class="info-value">{{ dashboard.driverName }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">License Number</span>
+              <span class="info-value">{{ dashboard.licenseNumber }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Phone</span>
+              <span class="info-value">{{ dashboard.phoneNumber }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Experience</span>
+              <span class="info-value">{{ dashboard.experienceYears }} years</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Address</span>
+              <span class="info-value">{{ dashboard.address }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Availability</span>
+              <span class="info-value">
+                <span class="active-dot" *ngIf="dashboard.availabilityStatus === 'Available'"></span>
+                {{ dashboard.availabilityStatus }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card tips-card">
+          <div class="tips-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <strong>Driver Info</strong>
+          </div>
+          <ul>
+            <li *ngIf="dashboard.vehicleAssigned">Your vehicle: <strong>{{ dashboard.vehicleNumber }}</strong> ({{ dashboard.brand }} {{ dashboard.model }})</li>
+            <li *ngIf="!dashboard.vehicleAssigned">No vehicle assigned yet — admin will assign one</li>
+            <li *ngIf="dashboard.hasMaintenanceRecords">Last serviced: {{ dashboard.lastServiceDate }} ({{ dashboard.lastServiceType }})</li>
+            <li *ngIf="!dashboard.hasMaintenanceRecords">No maintenance records yet</li>
+            <li *ngIf="dashboard.hasInsurance">Insurance valid until: {{ dashboard.insuranceEndDate }}</li>
+            <li *ngIf="!dashboard.hasInsurance">No insurance policy linked</li>
+            <li>Contact admin for vehicle changes or issues</li>
+            <li>Keep your license updated and report any problems</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+</div>

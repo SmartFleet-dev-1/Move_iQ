@@ -1,4 +1,3 @@
-
 <div class="vehicle-page">
 
   <!-- Header -->
@@ -206,6 +205,29 @@
           </small>
         </div>
 
+        <!-- Assign Driver -->
+        <div class="form-group">
+          <label>Assign Driver <small class="optional-tag">(optional)</small></label>
+
+          <select
+            class="form-control"
+            formControlName="driverId">
+            <option value="">-- No Driver --</option>
+
+            <option
+              *ngFor="let driver of drivers"
+              [value]="driver.driverId">
+              {{ driver.driverName }}
+              ({{ driver.availabilityStatus }})
+              {{ driver.username ? '· 🔗 ' + driver.username : '' }}
+            </option>
+          </select>
+
+          <small class="hint">
+            Select a driver to assign to this vehicle.
+          </small>
+        </div>
+
       </div>
 
       <!-- Messages -->
@@ -372,7 +394,6 @@
             <th>Mileage</th>
             <th>Status</th>
             <th>Driver</th>
-            <th>Assign Driver</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -403,21 +424,12 @@
             </td>
 
             <td>
-              {{ getDriverName(vehicle) }}
-            </td>
-
-            <td>
-              <select
-                class="assign-select"
-                (change)="assignDriverToVehicle(vehicle.vehicleId, $event)">
-                <option value="">Assign...</option>
-
-                <option
-                  *ngFor="let driver of getAvailableDrivers()"
-                  [value]="driver.driverId">
-                  {{ driver.driverName }}
-                </option>
-              </select>
+              <span *ngIf="vehicle.driverName" class="driver-badge driver-assigned">
+                🚛 {{ vehicle.driverName }}
+              </span>
+              <span *ngIf="!vehicle.driverName" class="driver-badge driver-none">
+                Not Assigned
+              </span>
             </td>
 
             <td class="action-cell">
@@ -432,7 +444,7 @@
           </tr>
 
           <tr *ngIf="vehicles.length === 0">
-            <td colspan="12" class="no-records">
+            <td colspan="11" class="no-records">
               No vehicle records found.
             </td>
           </tr>

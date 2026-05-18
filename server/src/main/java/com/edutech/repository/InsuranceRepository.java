@@ -40,4 +40,6 @@ public interface InsuranceRepository extends JpaRepository<Insurance, Long> {
      @Query("SELECT CASE WHEN COUNT(i) > 0 THEN true ELSE false END FROM Insurance i WHERE i.insuranceId = :id AND i.endDate < i.startDate")
      boolean isEndDateBeforeStartDate(@Param("id") Long id);
 
+     Optional<Insurance> findByVehicleVehicleId(Long vehicleId);
+
 }

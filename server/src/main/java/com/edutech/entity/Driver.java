@@ -6,7 +6,6 @@ import javax.validation.constraints.*;
 @Entity
 public class Driver {
 
-     // Add the required code here!
      @Id
      @GeneratedValue(strategy = GenerationType.IDENTITY)
      private Long driverId;
@@ -30,6 +29,9 @@ public class Driver {
 
      @NotBlank
      private String availabilityStatus;
+
+     // 🆕 Links this Driver record to a registered DRIVER user account
+     private String username;
 
      public Driver() {
      }
@@ -57,67 +59,35 @@ public class Driver {
           this.availabilityStatus = availabilityStatus;
      }
 
-     public Long getDriverId() {
-          return driverId;
-     }
+     public Long getDriverId() { return driverId; }
+     public void setDriverId(Long driverId) { this.driverId = driverId; }
 
-     public void setDriverId(Long driverId) {
-          this.driverId = driverId;
-     }
+     public String getDriverName() { return driverName; }
+     public void setDriverName(String driverName) { this.driverName = driverName; }
 
-     public String getDriverName() {
-          return driverName;
-     }
+     public String getLicenseNumber() { return licenseNumber; }
+     public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
 
-     public void setDriverName(String driverName) {
-          this.driverName = driverName;
-     }
+     public String getPhoneNumber() { return phoneNumber; }
+     public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 
-     public String getLicenseNumber() {
-          return licenseNumber;
-     }
+     public int getExperienceYears() { return experienceYears; }
+     public void setExperienceYears(int experienceYears) { this.experienceYears = experienceYears; }
 
-     public void setLicenseNumber(String licenseNumber) {
-          this.licenseNumber = licenseNumber;
-     }
+     public String getAddress() { return address; }
+     public void setAddress(String address) { this.address = address; }
 
-     public String getPhoneNumber() {
-          return phoneNumber;
-     }
+     public String getAvailabilityStatus() { return availabilityStatus; }
+     public void setAvailabilityStatus(String availabilityStatus) { this.availabilityStatus = availabilityStatus; }
 
-     public void setPhoneNumber(String phoneNumber) {
-          this.phoneNumber = phoneNumber;
-     }
-
-     public int getExperienceYears() {
-          return experienceYears;
-     }
-
-     public void setExperienceYears(int experienceYears) {
-          this.experienceYears = experienceYears;
-     }
-
-     public String getAddress() {
-          return address;
-     }
-
-     public void setAddress(String address) {
-          this.address = address;
-     }
-
-     public String getAvailabilityStatus() {
-          return availabilityStatus;
-     }
-
-     public void setAvailabilityStatus(String availabilityStatus) {
-          this.availabilityStatus = availabilityStatus;
-     }
+     // 🆕
+     public String getUsername() { return username; }
+     public void setUsername(String username) { this.username = username; }
 
      @Override
      public String toString() {
           return "Driver [driverId=" + driverId + ", driverName=" + driverName + ", licenseNumber=" + licenseNumber
                     + ", phoneNumber=" + phoneNumber + ", experienceYears=" + experienceYears + ", address=" + address
-                    + ", availabilityStatus=" + availabilityStatus + "]";
+                    + ", availabilityStatus=" + availabilityStatus + ", username=" + username + "]";
      }
-
 }

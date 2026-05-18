@@ -36,4 +36,5 @@ public interface DriverRepository extends JpaRepository<Driver, Long> {
      @Query("SELECT d FROM Driver d WHERE d.licenseNumber = :licenseNumber")
      Optional<Driver> findByLicenseNumber(@Param("licenseNumber") String licenseNumber);
 
+     Optional<Driver> findByUsername(String username);
 }

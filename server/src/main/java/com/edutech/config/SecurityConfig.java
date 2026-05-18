@@ -70,27 +70,25 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http.csrf().disable()
                 .authorizeRequests()
 
-                /*
-                 * Allow preflight requests.
-                 */
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                /*
-                 * Public authentication endpoints.
-                 */
                 .antMatchers(
                         "/api/auth/register",
                         "/api/auth/login",
                         "/api/auth/captcha"
                 ).permitAll()
 
-                /*
-                 * Admin-only fleet APIs.
-                 */
+                /* Admin-only fleet APIs */
                 .antMatchers("/api/vehicles/**").hasRole("ADMIN")
                 .antMatchers("/api/drivers/**").hasRole("ADMIN")
                 .antMatchers("/api/maintenance/**").hasRole("ADMIN")
                 .antMatchers("/api/insurance/**").hasRole("ADMIN")
+
+                /* Driver-only APIs */
+                .antMatchers("/api/driver/**").hasRole("DRIVER")
+
+                /* Shared — any authenticated user */
+                .antMatchers("/api/auth/user").authenticated()
 
                 .anyRequest().authenticated()
                 .and()

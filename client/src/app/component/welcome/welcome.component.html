@@ -1,0 +1,477 @@
+<div class="welcome-page">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="20" width="30" height="18" rx="3" fill="#22c55e"/>
+            <rect x="34" y="24" width="12" height="14" rx="3" fill="#166534"/>
+            <circle cx="14" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="28" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="42" cy="40" r="4" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SmartFleet Pro</h1>
+          <span>Intelligent Fleet Management</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#stats">Stats</a>
+        <button class="nav-btn-outline" (click)="goToLogin()">Sign In</button>
+        <button class="nav-btn-primary" (click)="goToRegister()">Get Started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+
+    <div class="hero-bg-elements">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-road">
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          🚀 Next-Gen Fleet Intelligence Platform
+        </div>
+
+        <h1>
+          <span class="hero-line-1">Command Your</span>
+          <span class="hero-line-2">Entire Fleet</span>
+          <span class="hero-line-3">From One Dashboard</span>
+        </h1>
+
+        <p class="hero-desc">
+          SmartFleet Pro empowers fleet managers and drivers with real-time vehicle tracking,
+          automated maintenance scheduling, insurance management, and role-based dashboards —
+          all secured with enterprise-grade JWT authentication.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-hero-primary" (click)="goToRegister()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            Start Managing Fleet
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <button class="btn-hero-outline" (click)="goToLogin()">
+            Sign In to Dashboard
+          </button>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="avatar a1">👨‍💼</div>
+            <div class="avatar a2">👩‍💼</div>
+            <div class="avatar a3">🧑‍💼</div>
+            <div class="avatar a4">👨‍✈️</div>
+          </div>
+          <div>
+            <strong>Trusted by 14,000+ fleet managers</strong>
+            <span>across 32+ cities</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RIGHT SIDE — STACKED APP SCREENS ===== -->
+      <div class="hero-visual">
+
+        <!-- Back card — Maintenance -->
+        <div class="app-card card-back">
+          <div class="ac-header">
+            <span class="ac-dot orange"></span>
+            <span class="ac-title">🛠️ Maintenance Alerts</span>
+            <span class="ac-badge warn">3 Due</span>
+          </div>
+          <div class="ac-row">
+            <span class="ac-plate">MH-04 EF 7721</span>
+            <span class="ac-status due">Due in 5 days</span>
+          </div>
+          <div class="ac-row">
+            <span class="ac-plate">MH-12 AB 3123</span>
+            <span class="ac-status due">Due in 12 days</span>
+          </div>
+          <div class="ac-row">
+            <span class="ac-plate">MH-43 CD 9981</span>
+            <span class="ac-status ok">Completed</span>
+          </div>
+        </div>
+
+        <!-- Mid card — Drivers -->
+        <div class="app-card card-mid">
+          <div class="ac-header">
+            <span class="ac-dot blue"></span>
+            <span class="ac-title">🧑‍✈️ Driver Assignment</span>
+            <span class="ac-badge info">12 Active</span>
+          </div>
+          <div class="ac-driver">
+            <div class="driver-avatar">RS</div>
+            <div class="driver-info">
+              <strong>Rajesh Sharma</strong>
+              <small>MH-12 AB 3123 · On Route</small>
+            </div>
+            <span class="driver-status online"></span>
+          </div>
+          <div class="ac-driver">
+            <div class="driver-avatar">PK</div>
+            <div class="driver-info">
+              <strong>Priya Kulkarni</strong>
+              <small>MH-04 EF 7721 · Idle</small>
+            </div>
+            <span class="driver-status idle"></span>
+          </div>
+          <div class="ac-driver">
+            <div class="driver-avatar">AJ</div>
+            <div class="driver-info">
+              <strong>Amit Joshi</strong>
+              <small>MH-43 CD 9981 · On Route</small>
+            </div>
+            <span class="driver-status online"></span>
+          </div>
+        </div>
+
+        <!-- Front card — Vehicle Fleet -->
+        <div class="app-card card-front">
+          <div class="ac-header">
+            <span class="ac-dot green"></span>
+            <span class="ac-title">🚚 Vehicle Fleet</span>
+            <span class="ac-badge success">128 Active</span>
+          </div>
+
+          <div class="ac-stats-row">
+            <div class="ac-mini green">
+              <strong>128</strong>
+              <small>Running</small>
+            </div>
+            <div class="ac-mini blue">
+              <strong>74</strong>
+              <small>On Route</small>
+            </div>
+            <div class="ac-mini amber">
+              <strong>18</strong>
+              <small>Idle</small>
+            </div>
+            <div class="ac-mini red">
+              <strong>6</strong>
+              <small>Alerts</small>
+            </div>
+          </div>
+
+          <div class="ac-table">
+            <div class="at-head">
+              <span>Vehicle</span>
+              <span>Type</span>
+              <span>Status</span>
+            </div>
+            <div class="at-row">
+              <span class="at-plate">MH-12 AB 3123</span>
+              <span class="at-type">Truck</span>
+              <span class="at-tag running">Running</span>
+            </div>
+            <div class="at-row">
+              <span class="at-plate">MH-04 EF 7721</span>
+              <span class="at-type">Van</span>
+              <span class="at-tag idle">Idle</span>
+            </div>
+            <div class="at-row">
+              <span class="at-plate">MH-43 CD 9981</span>
+              <span class="at-type">Truck</span>
+              <span class="at-tag running">Running</span>
+            </div>
+            <div class="at-row">
+              <span class="at-plate">MH-01 GH 5544</span>
+              <span class="at-type">Bus</span>
+              <span class="at-tag alert">Alert</span>
+            </div>
+          </div>
+
+          <div class="ac-bar-chart">
+            <div class="bar-item">
+              <div class="bar-fill" style="--w: 85%"></div>
+              <span class="bar-label">Mumbai</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar-fill blue" style="--w: 62%"></div>
+              <span class="bar-label">Pune</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar-fill purple" style="--w: 45%"></div>
+              <span class="bar-label">Nashik</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating cards -->
+        <div class="float-card fc-1">
+          <span class="fc-icon">🚚</span>
+          <div>
+            <strong>2,847</strong>
+            <small>Active Vehicles</small>
+          </div>
+        </div>
+
+        <div class="float-card fc-2">
+          <span class="fc-icon">✅</span>
+          <div>
+            <strong>99.98%</strong>
+            <small>Uptime</small>
+          </div>
+        </div>
+
+        <div class="float-card fc-3">
+          <span class="fc-icon">🔐</span>
+          <div>
+            <strong>JWT</strong>
+            <small>Secured</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <div class="section-container">
+
+      <div class="section-header-center">
+        <span class="section-chip">Features</span>
+        <h2>Everything You Need to Manage Your Fleet</h2>
+        <p>From vehicle registration to insurance tracking — all in one powerful platform.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="fc-icon-box green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Vehicle Management</h3>
+          <p>Register, track, and manage your entire vehicle fleet with detailed information including type, brand, model, fuel, mileage, and real-time status.</p>
+          <div class="fc-tag">CRUD Operations</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon-box blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3>Driver Assignment</h3>
+          <p>Manage drivers with license tracking, availability status, and seamlessly assign them to vehicles. Drivers get their own dedicated portal.</p>
+          <div class="fc-tag">Role-Based</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon-box amber">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33"/>
+            </svg>
+          </div>
+          <h3>Maintenance Scheduling</h3>
+          <p>Track service dates, costs, service centers, and schedule next services. Get proactive alerts for upcoming maintenance within 30 days.</p>
+          <div class="fc-tag">Automated Alerts</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon-box purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Insurance Tracking</h3>
+          <p>Manage insurance policies with provider details, coverage types, premium amounts, and automatic expiry alerts to keep your fleet compliant.</p>
+          <div class="fc-tag">Policy Management</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon-box red">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <h3>JWT Security</h3>
+          <p>Enterprise-grade security with JWT token authentication, BCrypt password encryption, CAPTCHA verification, and role-based access control.</p>
+          <div class="fc-tag">Enterprise Grade</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon-box teal">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>Dual Dashboard</h3>
+          <p>Admin gets full fleet control with sidebar navigation. Drivers get a dedicated portal showing their assigned vehicle, maintenance, and insurance.</p>
+          <div class="fc-tag">Admin + Driver</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+
+      <div class="section-header-center">
+        <span class="section-chip">How It Works</span>
+        <h2>Get Started in 3 Simple Steps</h2>
+        <p>From registration to full fleet control — it takes less than 2 minutes.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">📝</div>
+          <h3>Register Account</h3>
+          <p>Sign up as Admin (fleet manager) or Driver (vehicle operator) with secure captcha verification.</p>
+        </div>
+
+        <div class="step-connector">
+          <svg width="40" height="2"><line x1="0" y1="1" x2="40" y2="1" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/></svg>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">🚚</div>
+          <h3>Add Your Fleet</h3>
+          <p>Register vehicles, add drivers, set up maintenance schedules, and configure insurance policies.</p>
+        </div>
+
+        <div class="step-connector">
+          <svg width="40" height="2"><line x1="0" y1="1" x2="40" y2="1" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/></svg>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">📊</div>
+          <h3>Command & Track</h3>
+          <p>Monitor your entire fleet from one dashboard with real-time status, alerts, and driver assignments.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STATS SECTION ===== -->
+  <section class="stats-section" id="stats">
+    <div class="section-container">
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <span class="stat-value">{{ stat.value | number }}{{ stat.suffix }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH STACK ===== -->
+  <section class="tech-section">
+    <div class="section-container">
+
+      <div class="section-header-center">
+        <span class="section-chip">Tech Stack</span>
+        <h2>Built With Modern Technologies</h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-item">
+          <div class="tech-icon">🅰️</div>
+          <strong>Angular</strong>
+          <small>Frontend</small>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🍃</div>
+          <strong>Spring Boot</strong>
+          <small>Backend</small>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🐬</div>
+          <strong>MySQL</strong>
+          <small>Database</small>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🔐</div>
+          <strong>JWT</strong>
+          <small>Authentication</small>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🔒</div>
+          <strong>BCrypt</strong>
+          <small>Encryption</small>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🛡️</div>
+          <strong>Spring Security</strong>
+          <small>Authorization</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="section-container">
+
+      <div class="cta-card">
+        <div class="cta-glow"></div>
+        <h2>Ready to Command Your Fleet?</h2>
+        <p>Join thousands of fleet managers who trust SmartFleet Pro for intelligent fleet operations.</p>
+        <div class="cta-actions">
+          <button class="btn-cta-primary" (click)="goToRegister()">
+            Create Free Account
+            <span>→</span>
+          </button>
+          <button class="btn-cta-outline" (click)="goToLogin()">
+            Sign In
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">🚚</div>
+          <div>
+            <h3>SmartFleet Pro</h3>
+            <p>Intelligent Fleet Management System</p>
+          </div>
+        </div>
+        <div class="footer-copy">
+          <p>© 2026 SmartFleet Pro. Built with Angular + Spring Boot.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>

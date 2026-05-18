@@ -14,8 +14,6 @@ export class RegisterComponent {
   submitted: boolean = false;
   successMessage: string = '';
   errorMessage: string = '';
-
-  // Added for launch car animation overlay
   launching: boolean = false;
 
   constructor(
@@ -28,7 +26,7 @@ export class RegisterComponent {
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
       contactNumber: ['', [Validators.pattern('^[0-9]{10}$')]],
-      role: ['ADMIN', Validators.required]
+      role: ['', Validators.required]
     });
   }
 

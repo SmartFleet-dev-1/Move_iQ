@@ -5,9 +5,12 @@ import org.springframework.stereotype.Service;
 
 import com.edutech.dto.DriverDTO;
 import com.edutech.entity.Driver;
+import com.edutech.entity.Role;
+import com.edutech.entity.User;
 import com.edutech.exception.DuplicateResourceException;
 import com.edutech.exception.ResourceNotFoundException;
 import com.edutech.repository.DriverRepository;
+import com.edutech.repository.UserRepository;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -15,116 +18,119 @@ import java.util.stream.Collectors;
 @Service
 public class DriverService {
 
-     // Add the required code here!
-     @Autowired
-     private DriverRepository driverRepository;
+    @Autowired
+    private DriverRepository driverRepository;
 
-     // Convert Entity → DTO
-     private DriverDTO mapToDTO(Driver d) {
-          DriverDTO dto = new DriverDTO();
+    @Autowired
+    private UserRepository userRepository;
 
-          dto.setDriverId(d.getDriverId());
-          dto.setDriverName(d.getDriverName());
-          dto.setLicenseNumber(d.getLicenseNumber());
-          dto.setPhoneNumber(d.getPhoneNumber());
-          dto.setExperienceYears(d.getExperienceYears());
-          dto.setAddress(d.getAddress());
-          dto.setAvailabilityStatus(d.getAvailabilityStatus());
+    private DriverDTO mapToDTO(Driver d) {
+        DriverDTO dto = new DriverDTO();
 
-          return dto;
-     }
+        dto.setDriverId(d.getDriverId());
+        dto.setDriverName(d.getDriverName());
+        dto.setLicenseNumber(d.getLicenseNumber());
+        dto.setPhoneNumber(d.getPhoneNumber());
+        dto.setExperienceYears(d.getExperienceYears());
+        dto.setAddress(d.getAddress());
+        dto.setAvailabilityStatus(d.getAvailabilityStatus());
 
-     // POST /api/drivers
-     public DriverDTO addDriver(Driver driver) {
+        return dto;
+    }
 
-          // Use your custom exists query
-          if (driverRepository.existsByLicenseNumber(driver.getLicenseNumber())) {
-               throw new DuplicateResourceException("licenseNumber already exists");
-          }
+    public DriverDTO addDriver(Driver driver) {
+        if (driverRepository.existsByLicenseNumber(driver.getLicenseNumber())) {
+            throw new DuplicateResourceException("licenseNumber already exists");
+        }
+        return mapToDTO(driverRepository.save(driver));
+    }
 
-          return mapToDTO(driverRepository.save(driver));
-     }
+    public List<DriverDTO> getAllDrivers() {
+        return driverRepository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
+    }
 
-     // GET /api/drivers
-     public List<DriverDTO> getAllDrivers() {
-          return driverRepository.findAll()
-                    .stream()
-                    .map(this::mapToDTO)
-                    .collect(Collectors.toList());
-     }
+    public DriverDTO getDriverById(Long id) {
+        Driver driver = driverRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
+        return mapToDTO(driver);
+    }
 
-     // GET /api/drivers/{id}
-     public DriverDTO getDriverById(Long id) {
-          Driver driver = driverRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
+    public DriverDTO updateDriver(Long id, Driver updated) {
+        Driver existing = driverRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
 
-          return mapToDTO(driver);
-     }
+        if (!existing.getLicenseNumber().equals(updated.getLicenseNumber())) {
+            if (driverRepository.existsByLicenseNumber(updated.getLicenseNumber())) {
+                throw new DuplicateResourceException("licenseNumber already exists");
+            }
+        }
 
-     // PUT /api/drivers/{id}
-     public DriverDTO updateDriver(Long id, Driver updated) {
+        existing.setDriverName(updated.getDriverName());
+        existing.setLicenseNumber(updated.getLicenseNumber());
+        existing.setPhoneNumber(updated.getPhoneNumber());
+        existing.setExperienceYears(updated.getExperienceYears());
+        existing.setAddress(updated.getAddress());
+        existing.setAvailabilityStatus(updated.getAvailabilityStatus());
 
-          Driver existing = driverRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
+        // preserve username if updating
+        if (updated.getUsername() != null) {
+            existing.setUsername(updated.getUsername());
+        }
 
-          // Check duplicate license if changed
-          if (!existing.getLicenseNumber().equals(updated.getLicenseNumber())) {
-               if (driverRepository.existsByLicenseNumber(updated.getLicenseNumber())) {
-                    throw new DuplicateResourceException("licenseNumber already exists");
-               }
-          }
+        return mapToDTO(driverRepository.save(existing));
+    }
 
-          existing.setDriverName(updated.getDriverName());
-          existing.setLicenseNumber(updated.getLicenseNumber());
-          existing.setPhoneNumber(updated.getPhoneNumber());
-          existing.setExperienceYears(updated.getExperienceYears());
-          existing.setAddress(updated.getAddress());
-          existing.setAvailabilityStatus(updated.getAvailabilityStatus());
+    public void deleteDriver(Long id) {
+        Driver d = driverRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
+        driverRepository.delete(d);
+    }
 
-          return mapToDTO(driverRepository.save(existing));
-     }
+    public List<DriverDTO> searchByName(String name) {
+        return driverRepository.findByNameIgnoreCase(name)
+                .stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
+    }
 
-     // DELETE /api/drivers/{id}
-     public void deleteDriver(Long id) {
+    public List<DriverDTO> filterByAvailability(String status) {
+        return driverRepository.findByAvailabilityStatus(status)
+                .stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
+    }
 
-          Driver d = driverRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Driver not found"));
+    public List<DriverDTO> sortByExperience(String order) {
+        List<Driver> list;
 
-          driverRepository.delete(d);
-     }
+        if ("desc".equalsIgnoreCase(order)) {
+            list = driverRepository.findAllSortedByExperienceDesc();
+        } else {
+            list = driverRepository.findAllSortedByExperienceAsc();
+        }
 
-     // GET /api/drivers/search?name=
-     public List<DriverDTO> searchByName(String name) {
+        return list.stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
+    }
 
-          // Uses your custom JPQL query
-          return driverRepository.findByNameIgnoreCase(name)
-                    .stream()
-                    .map(this::mapToDTO)
-                    .collect(Collectors.toList());
-     }
+    // 🆕 Get unlinked DRIVER role accounts
+    public List<String> getUnlinkedDriverAccounts() {
 
-     // GET /api/drivers/filter/availability?status=
-     public List<DriverDTO> filterByAvailability(String status) {
+        List<User> driverUsers = userRepository.findByRole(Role.DRIVER);
 
-          return driverRepository.findByAvailabilityStatus(status)
-                    .stream()
-                    .map(this::mapToDTO)
-                    .collect(Collectors.toList());
-     }
+        List<String> linkedUsernames = driverRepository.findAll()
+                .stream()
+                .map(Driver::getUsername)
+                .filter(u -> u != null && !u.isEmpty())
+                .collect(Collectors.toList());
 
-     // GET /api/drivers/sort/experience?order=asc|desc
-     public List<DriverDTO> sortByExperience(String order) {
-
-          List<Driver> list;
-
-          if ("desc".equalsIgnoreCase(order)) {
-               list = driverRepository.findAllSortedByExperienceDesc();
-          } else {
-               list = driverRepository.findAllSortedByExperienceAsc();
-          }
-
-          return list.stream()
-                    .map(this::mapToDTO)
-                    .collect(Collectors.toList());
-     }
+        return driverUsers.stream()
+                .map(User::getUsername)
+                .filter(u -> !linkedUsernames.contains(u))
+                .collect(Collectors.toList());
+    }
 }

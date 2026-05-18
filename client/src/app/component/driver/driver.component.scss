@@ -1,5 +1,3 @@
-
-
 .driver-page {
   width: 100%;
   min-height: 100vh;
@@ -332,7 +330,322 @@ select.form-control {
   font-weight: 600;
 }
 
-/* Responsive */
+/* ══════════════════════════════════════
+   POPUP — SET CREDENTIALS
+   ══════════════════════════════════════ */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 32px 34px;
+  width: 440px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.25s ease;
+  text-align: center;
+}
+
+.popup-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.popup-desc {
+  font-size: 13.5px;
+  color: #6b7280;
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+.popup-desc strong {
+  color: #111827;
+}
+
+.popup-section {
+  margin-bottom: 0;
+}
+
+.popup-section-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #374151;
+  text-align: left;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+.popup-field {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.popup-field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #25313d;
+  margin-bottom: 6px;
+}
+
+.popup-field label span {
+  color: #dc3545;
+}
+
+.popup-field input {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #d7dde5;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #111827;
+  outline: none;
+  background: #fafbfc;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.popup-field input::placeholder {
+  color: #8b95a1;
+}
+
+.popup-field input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+  background: #ffffff;
+}
+
+.popup-field input.is-invalid {
+  border-color: #dc3545;
+  background: #fffafa;
+}
+
+.popup-select {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #d7dde5;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+  background: #fafbfc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.popup-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.btn-link-existing {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+}
+
+.btn-link-existing:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+}
+
+.btn-link-existing:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.popup-divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  gap: 12px;
+}
+
+.popup-divider::before,
+.popup-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.popup-divider span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9ca3af;
+  letter-spacing: 1px;
+}
+
+.popup-no-accounts {
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+}
+
+.popup-no-accounts small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.popup-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-confirm {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+}
+
+.btn-confirm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+}
+
+.btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-skip {
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-skip:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.btn-skip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ══════════════════════════════════════
+   TOAST NOTIFICATION
+   ══════════════════════════════════════ */
+
+.toast-bar {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #111827;
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s ease;
+  white-space: nowrap;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.toast-bar.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* ══════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+
 @media (max-width: 1100px) {
   .form-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -374,5 +687,9 @@ select.form-control {
   .input-with-button .form-control,
   .input-with-button .btn-dark {
     border-radius: 5px;
+  }
+
+  .popup-card {
+    padding: 24px 20px;
   }
 }

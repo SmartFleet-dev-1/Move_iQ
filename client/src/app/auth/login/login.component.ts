@@ -40,6 +40,10 @@ export class LoginComponent implements OnInit {
     this.loadCaptcha();
   }
 
+  // ═══════════════════════════════════
+  //  LOAD CAPTCHA
+  // ═══════════════════════════════════
+
   loadCaptcha(): void {
     this.captchaLoading = true;
     this.captchaId = '';
@@ -65,21 +69,28 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  // ═══════════════════════════════════
+  //  LOGIN — with role-based redirect
+  // ═══════════════════════════════════
+
   login(): void {
     this.submitted = true;
     this.errorMessage = '';
     this.successMessage = '';
 
+    // Validate form
     if (this.loginForm.invalid) {
       this.errorMessage = 'Please enter username, password and captcha.';
       return;
     }
 
+    // Check captcha loaded
     if (!this.captchaId) {
       this.errorMessage = 'Captcha is not loaded. Please refresh captcha.';
       return;
     }
 
+    // Build request
     const request: LoginRequest = {
       username: this.loginForm.value.username,
       password: this.loginForm.value.password,
@@ -90,14 +101,27 @@ export class LoginComponent implements OnInit {
     this.loading = true;
 
     this.authService.login(request).subscribe({
+
+      // ✅ SUCCESS — redirect based on role
       next: () => {
         this.loading = false;
         this.successMessage = 'Login successful.';
 
+        // Get role from localStorage (saved by auth.service)
+        const role = this.authService.getRole();
+
         setTimeout(() => {
-          this.router.navigate(['/dashboard']);
+          if (role === 'DRIVER') {
+            // Driver → Driver Dashboard
+            this.router.navigate(['/driver-dashboard']);
+          } else {
+            // Admin (or any other) → Admin Dashboard
+            this.router.navigate(['/dashboard']);
+          }
         }, 500);
       },
+
+      // ❌ ERROR — handle all cases
       error: (error) => {
         this.loading = false;
 
@@ -127,4 +151,4 @@ export class LoginComponent implements OnInit {
       }
     });
   }
-} 
+}

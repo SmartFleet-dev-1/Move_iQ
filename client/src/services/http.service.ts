@@ -154,16 +154,24 @@ export class HttpService {
     );
   }
 
-filterDriverByAvailability(status: string): Observable<any[]> {
-  return this.http.get<any[]>(
-    `${this.serverName}/api/drivers/filter/availability?status=${status}`,
-    { headers: this.getHeaders() }
-  );
-}
+  filterDriverByAvailability(status: string): Observable<any[]> {
+    return this.http.get<any[]>(
+      `${this.serverName}/api/drivers/filter/availability?status=${status}`,
+      { headers: this.getHeaders() }
+    );
+  }
 
   sortDriversByExperience(order: string): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.serverName}/api/drivers/sort/experience?order=${order}`,
+      { headers: this.getHeaders() }
+    );
+  }
+
+  // 🆕 Get unlinked driver accounts — FIXED with serverName + headers
+  getUnlinkedDriverAccounts(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.serverName}/api/drivers/unlinked-accounts`,
       { headers: this.getHeaders() }
     );
   }

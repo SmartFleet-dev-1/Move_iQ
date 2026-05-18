@@ -1,4 +1,5 @@
 /home/coder/app/server/src/main/java/com/edutech/dto/DriverDTO.java
+/home/coder/app/server/src/main/java/com/edutech/service/DriverPortalService.java
 /home/coder/app/server/src/main/java/com/edutech/entity/Driver.java
 /home/coder/app/server/src/main/java/com/edutech/controller/InsuranceController.java
 /home/coder/app/server/src/main/java/com/edutech/dto/LoginResponse.java
@@ -7,6 +8,7 @@
 /home/coder/app/server/src/main/java/com/edutech/repository/InsuranceRepository.java
 /home/coder/app/server/src/main/java/com/edutech/entity/Vehicle.java
 /home/coder/app/server/src/main/java/com/edutech/dto/CaptchaResponse.java
+/home/coder/app/server/src/main/java/com/edutech/controller/DriverPortalController.java
 /home/coder/app/server/src/main/java/com/edutech/service/DriverService.java
 /home/coder/app/server/src/main/java/com/edutech/dto/LoginRequest.java
 /home/coder/app/server/src/main/java/com/edutech/util/JwtUtil.java
@@ -15,6 +17,7 @@
 /home/coder/app/server/src/main/java/com/edutech/exception/ResourceNotFoundException.java
 /home/coder/app/server/src/main/java/com/edutech/controller/VehicleController.java
 /home/coder/app/server/src/main/java/com/edutech/util/JwtRequestFilter.java
+/home/coder/app/server/src/main/java/com/edutech/dto/DriverDashboardDTO.java
 /home/coder/app/server/src/main/java/com/edutech/exception/DuplicateResourceException.java
 /home/coder/app/server/src/main/java/com/edutech/config/SecurityConfig.java
 /home/coder/app/server/src/main/java/com/edutech/entity/Insurance.java

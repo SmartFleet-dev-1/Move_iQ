@@ -44,4 +44,6 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
      @Query("SELECT CASE WHEN COUNT(v) > 0 THEN true ELSE false END FROM Vehicle v WHERE v.vehicleNumber = :vehicleNumber")
      boolean existsByVehicleNumber(@Param("vehicleNumber") String vehicleNumber);
 
+     List<Vehicle> findByDriverDriverId(Long driverId);
+
 }

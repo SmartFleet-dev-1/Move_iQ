@@ -1,260 +1,365 @@
-<div class="login-command-page">
+<div class="fleet-login-page">
 
-  <section class="visual-panel">
+  <!-- ===== LEFT: HIGHWAY VISUAL PANEL ===== -->
+  <section class="highway-panel">
 
-    <div class="bg-layer bg-one"></div>
-    <div class="bg-layer bg-two"></div>
-    <div class="bg-layer bg-three"></div>
+    <!-- Layered sky gradient (dawn/dusk feel) -->
+    <div class="sky-layer"></div>
 
-    <div class="dark-gradient"></div>
-    <div class="noise-layer"></div>
-    <div class="grid-layer"></div>
-    <div class="particle-layer"></div>
+    <!-- Animated clouds -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
 
-    <svg class="route-map" viewBox="0 0 900 600" preserveAspectRatio="none">
-      <defs>
-        <filter id="routeGlow">
-          <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
-          <feMerge>
-            <feMergeNode in="blur"></feMergeNode>
-            <feMergeNode in="SourceGraphic"></feMergeNode>
-          </feMerge>
-        </filter>
-      </defs>
+    <!-- City skyline silhouette -->
+    <div class="skyline">
+      <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+        <path d="M0,260 L0,180 40,180 40,120 70,120 70,180 110,180 110,90 130,90 130,60 150,60 150,90 170,90 170,180
+                 220,180 220,140 240,140 240,100 255,100 255,80 270,80 270,100 285,100 285,140 310,140 310,180
+                 360,180 360,110 380,110 380,70 395,70 395,50 410,50 410,70 425,70 425,110 450,110 450,180
+                 500,180 500,150 530,150 530,95 545,95 545,40 560,30 575,40 575,95 590,95 590,150 620,150 620,180
+                 670,180 670,130 700,130 700,75 720,75 720,50 735,50 735,75 750,75 750,130 780,130 780,180
+                 830,180 830,160 860,160 860,110 880,110 880,85 895,85 895,65 910,65 910,85 925,85 925,110 945,110 945,160 970,160 970,180
+                 1020,180 1020,140 1050,140 1050,90 1070,90 1070,55 1090,55 1090,90 1110,90 1110,140 1140,140 1140,180
+                 1200,180 1200,260 Z"
+              fill="rgba(15,23,42,0.95)"/>
+        <!-- Building windows -->
+        <rect x="115" y="100" width="6" height="6" rx="1" fill="rgba(250,204,21,0.7)"/>
+        <rect x="115" y="115" width="6" height="6" rx="1" fill="rgba(250,204,21,0.4)"/>
+        <rect x="140" y="68" width="5" height="5" rx="1" fill="rgba(250,204,21,0.8)"/>
+        <rect x="365" y="120" width="6" height="6" rx="1" fill="rgba(250,204,21,0.6)"/>
+        <rect x="365" y="135" width="6" height="6" rx="1" fill="rgba(250,204,21,0.5)"/>
+        <rect x="390" y="58" width="5" height="5" rx="1" fill="rgba(250,204,21,0.9)"/>
+        <rect x="405" y="58" width="5" height="5" rx="1" fill="rgba(250,204,21,0.4)"/>
+        <rect x="535" y="50" width="5" height="5" rx="1" fill="rgba(250,204,21,0.7)"/>
+        <rect x="550" y="50" width="5" height="5" rx="1" fill="rgba(250,204,21,0.5)"/>
+        <rect x="535" y="105" width="6" height="6" rx="1" fill="rgba(250,204,21,0.6)"/>
+        <rect x="705" y="85" width="5" height="5" rx="1" fill="rgba(250,204,21,0.8)"/>
+        <rect x="730" y="58" width="5" height="5" rx="1" fill="rgba(250,204,21,0.5)"/>
+        <rect x="885" y="72" width="5" height="5" rx="1" fill="rgba(250,204,21,0.7)"/>
+        <rect x="900" y="72" width="5" height="5" rx="1" fill="rgba(250,204,21,0.4)"/>
+        <rect x="1055" y="100" width="6" height="6" rx="1" fill="rgba(250,204,21,0.6)"/>
+        <rect x="1075" y="62" width="5" height="5" rx="1" fill="rgba(250,204,21,0.9)"/>
+        <rect x="1085" y="62" width="5" height="5" rx="1" fill="rgba(250,204,21,0.4)"/>
+      </svg>
+    </div>
 
-      <path
-        class="route-line route-line-main"
-        d="M70,460 C180,380 200,300 330,330 C470,370 480,160 620,190 C735,215 765,130 850,95"
-      ></path>
+    <!-- Highway / Road -->
+    <div class="highway">
+      <div class="road-surface">
+        <div class="lane-divider"></div>
+        <div class="lane-dash-track">
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+          <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+        </div>
+        <div class="road-edge road-edge-top"></div>
+        <div class="road-edge road-edge-bottom"></div>
+      </div>
 
-      <path
-        class="route-line route-line-secondary"
-        d="M120,120 C230,190 300,150 380,210 C470,285 560,260 630,330 C700,400 760,385 830,455"
-      ></path>
+      <!-- Animated Vehicles -->
+      <div class="vehicle truck-1">
+        <svg viewBox="0 0 120 50" fill="none">
+          <rect x="0" y="10" width="75" height="35" rx="4" fill="#3b82f6"/>
+          <rect x="2" y="12" width="71" height="10" rx="2" fill="rgba(255,255,255,0.15)"/>
+          <text x="12" y="20" fill="rgba(255,255,255,0.7)" font-size="7" font-weight="bold">SmartFleet</text>
+          <rect x="75" y="18" width="40" height="27" rx="5" fill="#1e3a5f"/>
+          <rect x="80" y="22" width="18" height="12" rx="3" fill="rgba(56,189,248,0.3)"/>
+          <circle cx="22" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="22" cy="48" r="3" fill="#64748b"/>
+          <circle cx="55" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="55" cy="48" r="3" fill="#64748b"/>
+          <circle cx="100" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="100" cy="48" r="3" fill="#64748b"/>
+          <rect x="108" y="22" width="6" height="4" rx="1" fill="#facc15"/>
+          <rect x="108" y="28" width="6" height="4" rx="1" fill="#ef4444"/>
+        </svg>
+      </div>
 
-      <circle class="map-dot" cx="70" cy="460" r="8"></circle>
-      <circle class="map-dot" cx="330" cy="330" r="8"></circle>
-      <circle class="map-dot" cx="620" cy="190" r="8"></circle>
-      <circle class="map-dot" cx="850" cy="95" r="8"></circle>
+      <div class="vehicle car-1">
+        <svg viewBox="0 0 80 40" fill="none">
+          <rect x="5" y="15" width="65" height="22" rx="6" fill="#22c55e"/>
+          <path d="M18,15 Q22,2 40,2 Q58,2 62,15" fill="#166534"/>
+          <rect x="22" y="5" width="14" height="10" rx="2" fill="rgba(56,189,248,0.3)"/>
+          <rect x="40" y="5" width="14" height="10" rx="2" fill="rgba(56,189,248,0.3)"/>
+          <circle cx="20" cy="38" r="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="20" cy="38" r="2.5" fill="#64748b"/>
+          <circle cx="58" cy="38" r="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="58" cy="38" r="2.5" fill="#64748b"/>
+          <rect x="68" y="20" width="5" height="3" rx="1" fill="#facc15"/>
+          <rect x="5" y="20" width="5" height="3" rx="1" fill="#ef4444"/>
+        </svg>
+      </div>
 
-      <circle class="ping ping-one" cx="330" cy="330" r="14"></circle>
-      <circle class="ping ping-two" cx="620" cy="190" r="14"></circle>
-      <circle class="ping ping-three" cx="850" cy="95" r="14"></circle>
-    </svg>
+      <div class="vehicle bus-1">
+        <svg viewBox="0 0 130 55" fill="none">
+          <rect x="0" y="5" width="120" height="42" rx="6" fill="#f59e0b"/>
+          <rect x="3" y="8" width="114" height="6" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <text x="20" y="13" fill="rgba(0,0,0,0.5)" font-size="5" font-weight="bold">FLEET EXPRESS</text>
+          <rect x="8" y="18" width="16" height="14" rx="3" fill="rgba(56,189,248,0.3)"/>
+          <rect x="28" y="18" width="16" height="14" rx="3" fill="rgba(56,189,248,0.3)"/>
+          <rect x="48" y="18" width="16" height="14" rx="3" fill="rgba(56,189,248,0.3)"/>
+          <rect x="68" y="18" width="16" height="14" rx="3" fill="rgba(56,189,248,0.3)"/>
+          <rect x="88" y="18" width="22" height="14" rx="3" fill="rgba(56,189,248,0.25)"/>
+          <rect x="48" y="34" width="14" height="13" rx="2" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="20" cy="50" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="20" cy="50" r="3" fill="#64748b"/>
+          <circle cx="100" cy="50" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="100" cy="50" r="3" fill="#64748b"/>
+          <rect x="118" y="15" width="6" height="4" rx="1" fill="#facc15"/>
+        </svg>
+      </div>
 
-    <div class="visual-content">
-      <div class="eyebrow">MoveIQ Fleet Intelligence</div>
+      <div class="vehicle truck-2">
+        <svg viewBox="0 0 120 50" fill="none">
+          <rect x="0" y="10" width="75" height="35" rx="4" fill="#ef4444"/>
+          <rect x="2" y="12" width="71" height="10" rx="2" fill="rgba(255,255,255,0.12)"/>
+          <text x="8" y="20" fill="rgba(255,255,255,0.6)" font-size="7" font-weight="bold">LOGISTICS</text>
+          <rect x="75" y="18" width="40" height="27" rx="5" fill="#7f1d1d"/>
+          <rect x="80" y="22" width="18" height="12" rx="3" fill="rgba(248,113,113,0.25)"/>
+          <circle cx="22" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="22" cy="48" r="3" fill="#64748b"/>
+          <circle cx="55" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="55" cy="48" r="3" fill="#64748b"/>
+          <circle cx="100" cy="48" r="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <circle cx="100" cy="48" r="3" fill="#64748b"/>
+          <rect x="0" y="22" width="6" height="4" rx="1" fill="#facc15"/>
+        </svg>
+      </div>
+    </div>
 
-      <h1>Manage Every Move</h1>
+    <!-- Headlight glow on road -->
+    <div class="headlight-glow glow-1"></div>
+    <div class="headlight-glow glow-2"></div>
+
+    <!-- Content overlay -->
+    <div class="highway-content">
+      <div class="fleet-badge">
+        <span class="badge-dot"></span>
+        SmartFleet Pro Intelligence
+      </div>
+
+      <h1>
+        <span class="line-one">Manage</span>
+        <span class="line-two">Every Move</span>
+      </h1>
 
       <p>
         Centralized fleet management for vehicles, drivers, maintenance records,
-        insurance policies, and secure admin-controlled operations.
+        insurance policies — for both admins and drivers.
       </p>
+
+      <div class="stat-strip">
+        <div class="stat-item">
+          <span class="stat-icon">👨‍💼</span>
+          <div>
+            <strong>Admin</strong>
+            <small>Full Fleet Control</small>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🚛</span>
+          <div>
+            <strong>Driver</strong>
+            <small>Vehicle & Status</small>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🛡️</span>
+          <div>
+            <strong>Secure</strong>
+            <small>JWT Protected</small>
+          </div>
+        </div>
+      </div>
     </div>
 
   </section>
 
+  <!-- ===== RIGHT: LOGIN PANEL ===== -->
   <section class="login-panel">
+
+    <div class="panel-grid-bg"></div>
 
     <div class="login-card">
 
       <div class="card-glow"></div>
 
+      <!-- Top bar -->
       <div class="card-topbar">
         <div class="system-chip">
           <span class="green-pulse"></span>
-          Admin Gateway
+          Fleet Gateway
         </div>
-
         <div class="clock-box">
           <span>SECURE OPS</span>
           <strong>IST</strong>
         </div>
       </div>
 
+      <!-- Brand -->
       <div class="brand-area">
-        <div class="logo-mark">🚚</div>
-
+        <div class="logo-mark">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="20" width="30" height="18" rx="3" fill="#22c55e"/>
+            <rect x="34" y="24" width="12" height="14" rx="3" fill="#166534"/>
+            <circle cx="14" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="28" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="42" cy="40" r="4" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+            <rect x="6" y="22" width="26" height="5" rx="1" fill="rgba(255,255,255,0.2)"/>
+            <rect x="38" y="28" width="6" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+          </svg>
+        </div>
         <div>
-          <h2>MoveIQ</h2>
-          <p>Manage Every Move</p>
+          <h2>SmartFleet Pro</h2>
+          <p>Fleet Command Center</p>
         </div>
       </div>
 
+      <!-- Heading -->
       <div class="login-heading">
-        <h3>Admin Control Center</h3>
-        <p>
-          Authenticate to access your MoveIQ admin dashboard and manage fleet operations.
-        </p>
+        <h3>Sign In to Your Dashboard</h3>
+        <p>Login as Admin to manage fleet operations, or as Driver to view your assigned vehicle and status.</p>
       </div>
 
+      <!-- Role indicator chips -->
+      <div class="role-info-strip">
+        <div class="role-info-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Admin → Fleet Dashboard
+        </div>
+        <div class="role-info-chip chip-blue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          </svg>
+          Driver → Vehicle Portal
+        </div>
+      </div>
+
+      <!-- Alerts -->
       <div class="alert-error" *ngIf="errorMessage">
         {{ errorMessage }}
       </div>
-
       <div class="alert-success" *ngIf="successMessage">
         {{ successMessage }}
       </div>
 
+      <!-- Form -->
       <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
 
+        <!-- Username -->
         <div class="form-group field-animate field-delay-1">
-          <label>Admin Username / Email</label>
-
+          <label>Username / Email</label>
           <div class="input-shell">
-            <span class="input-icon">✉</span>
-
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/>
+              </svg>
+            </span>
             <input
               type="text"
-              placeholder="Enter admin username or email"
+              placeholder="Enter your username or email"
               formControlName="username"
-              [class.is-invalid]="
-                loginForm.get('username')?.invalid &&
-                (
-                  loginForm.get('username')?.dirty ||
-                  loginForm.get('username')?.touched ||
-                  submitted
-                )
-              "
+              [class.is-invalid]="loginForm.get('username')?.invalid && (loginForm.get('username')?.dirty || loginForm.get('username')?.touched || submitted)"
             />
           </div>
-
-          <small
-            class="error"
-            *ngIf="
-              loginForm.get('username')?.hasError('required') &&
-              (
-                loginForm.get('username')?.dirty ||
-                loginForm.get('username')?.touched ||
-                submitted
-              )
-            "
-          >
-            Admin username or email is required.
+          <small class="error" *ngIf="loginForm.get('username')?.hasError('required') && (loginForm.get('username')?.dirty || loginForm.get('username')?.touched || submitted)">
+            Username or email is required.
           </small>
         </div>
 
+        <!-- Password -->
         <div class="form-group field-animate field-delay-2">
           <label>Password</label>
-
           <div class="input-shell">
-            <span class="input-icon">🔒</span>
-
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </span>
             <input
               type="password"
-              placeholder="Enter admin password"
+              placeholder="Enter your password"
               formControlName="password"
-              [class.is-invalid]="
-                loginForm.get('password')?.invalid &&
-                (
-                  loginForm.get('password')?.dirty ||
-                  loginForm.get('password')?.touched ||
-                  submitted
-                )
-              "
+              [class.is-invalid]="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched || submitted)"
             />
           </div>
-
-          <small
-            class="error"
-            *ngIf="
-              loginForm.get('password')?.hasError('required') &&
-              (
-                loginForm.get('password')?.dirty ||
-                loginForm.get('password')?.touched ||
-                submitted
-              )
-            "
-          >
+          <small class="error" *ngIf="loginForm.get('password')?.hasError('required') && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched || submitted)">
             Password is required.
           </small>
         </div>
 
+        <!-- Captcha -->
         <div class="form-group field-animate field-delay-3">
           <label>Captcha Verification</label>
-
           <div class="captcha-shell">
             <div class="captcha-question">
-              <span *ngIf="!captchaLoading && captchaQuestion">
-                {{ captchaQuestion }}
-              </span>
-
-              <span *ngIf="captchaLoading">
-                Loading captcha...
-              </span>
-
-              <span *ngIf="!captchaLoading && !captchaQuestion">
-                Captcha not loaded
-              </span>
+              <span *ngIf="!captchaLoading && captchaQuestion">{{ captchaQuestion }}</span>
+              <span *ngIf="captchaLoading">Loading captcha...</span>
+              <span *ngIf="!captchaLoading && !captchaQuestion">Captcha not loaded</span>
             </div>
-
-            <button
-              type="button"
-              class="captcha-refresh"
-              (click)="loadCaptcha()"
-              [disabled]="captchaLoading"
-            >
+            <button type="button" class="captcha-refresh" (click)="loadCaptcha()" [disabled]="captchaLoading">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0115-6.7L21 8"/>
+                <path d="M3 22v-6h6"/><path d="M21 12a9 9 0 01-15 6.7L3 16"/>
+              </svg>
               Refresh
             </button>
           </div>
-
           <div class="input-shell captcha-input">
-            <span class="input-icon">🧩</span>
-
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
             <input
               type="text"
               placeholder="Enter captcha answer"
               formControlName="captchaAnswer"
-              [class.is-invalid]="
-                loginForm.get('captchaAnswer')?.invalid &&
-                (
-                  loginForm.get('captchaAnswer')?.dirty ||
-                  loginForm.get('captchaAnswer')?.touched ||
-                  submitted
-                )
-              "
+              [class.is-invalid]="loginForm.get('captchaAnswer')?.invalid && (loginForm.get('captchaAnswer')?.dirty || loginForm.get('captchaAnswer')?.touched || submitted)"
             />
           </div>
-
-          <small
-            class="error"
-            *ngIf="
-              loginForm.get('captchaAnswer')?.hasError('required') &&
-              (
-                loginForm.get('captchaAnswer')?.dirty ||
-                loginForm.get('captchaAnswer')?.touched ||
-                submitted
-              )
-            "
-          >
+          <small class="error" *ngIf="loginForm.get('captchaAnswer')?.hasError('required') && (loginForm.get('captchaAnswer')?.dirty || loginForm.get('captchaAnswer')?.touched || submitted)">
             Captcha answer is required.
           </small>
         </div>
 
+        <!-- Options -->
         <div class="login-options field-animate field-delay-4">
-          <span class="admin-only-chip">Admin-only access</span>
+          <span class="admin-only-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Role-based access
+          </span>
           <a routerLink="/forgot-password">Forgot password?</a>
         </div>
 
-        <button
-          type="submit"
-          class="access-btn field-animate field-delay-5"
-          [disabled]="loading || captchaLoading"
-        >
-          {{ loading ? 'Authenticating...' : 'Access Admin Dashboard' }}
-          <span>→</span>
+        <!-- Submit -->
+        <button type="submit" class="access-btn field-animate field-delay-5" [disabled]="loading || captchaLoading">
+          <span class="btn-truck">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </span>
+          {{ loading ? 'Authenticating...' : 'Access My Dashboard' }}
+          <span class="btn-arrow">→</span>
         </button>
 
       </form>
 
+      <!-- Register link -->
       <div class="request-row field-animate field-delay-5">
-        <span>New admin?</span>
-        <a routerLink="/register">Create admin account</a>
+        <span>Don't have an account?</span>
+        <a routerLink="/register">Register as Admin or Driver</a>
       </div>
 
     </div>
-
   </section>
-
 </div>

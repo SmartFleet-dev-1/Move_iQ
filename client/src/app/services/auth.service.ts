@@ -14,6 +14,10 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
+  // ═══════════════════════════════════
+  //  API CALLS
+  // ═══════════════════════════════════
+
   getCaptcha(): Observable<CaptchaResponse> {
     return this.http.get<CaptchaResponse>(
       `${this.serverName}/api/auth/captcha`
@@ -30,6 +34,28 @@ export class AuthService {
       })
     );
   }
+
+  register(user: User): Observable<User> {
+    return this.http.post<User>(
+      `${this.serverName}/api/auth/register`,
+      user
+    );
+  }
+
+  getCurrentUser(): Observable<User> {
+    return this.http.get<User>(
+      `${this.serverName}/api/auth/user`,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  getLoggedInUser(): Observable<User> {
+    return this.getCurrentUser();
+  }
+
+  // ═══════════════════════════════════
+  //  SAVE LOGIN DATA
+  // ═══════════════════════════════════
 
   saveLoginData(response: LoginResponse): void {
     if (response) {
@@ -53,23 +79,9 @@ export class AuthService {
     }
   }
 
-  register(user: User): Observable<User> {
-    return this.http.post<User>(
-      `${this.serverName}/api/auth/register`,
-      user
-    );
-  }
-
-  getCurrentUser(): Observable<User> {
-    return this.http.get<User>(
-      `${this.serverName}/api/auth/user`,
-      { headers: this.getAuthHeaders() }
-    );
-  }
-
-  getLoggedInUser(): Observable<User> {
-    return this.getCurrentUser();
-  }
+  // ═══════════════════════════════════
+  //  TOKEN
+  // ═══════════════════════════════════
 
   setToken(token: string): void {
     localStorage.setItem('token', token);
@@ -83,6 +95,10 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
+  // ═══════════════════════════════════
+  //  ROLE
+  // ═══════════════════════════════════
+
   setRole(role: string): void {
     localStorage.setItem('role', role);
   }
@@ -95,6 +111,10 @@ export class AuthService {
     return localStorage.getItem('role');
   }
 
+  // ═══════════════════════════════════
+  //  USER ID
+  // ═══════════════════════════════════
+
   setUserId(userId: number): void {
     localStorage.setItem('userId', userId.toString());
   }
@@ -104,6 +124,10 @@ export class AuthService {
     return userId ? Number(userId) : null;
   }
 
+  // ═══════════════════════════════════
+  //  USERNAME
+  // ═══════════════════════════════════
+
   setUsername(username: string): void {
     localStorage.setItem('username', username);
   }
@@ -112,6 +136,10 @@ export class AuthService {
     return localStorage.getItem('username');
   }
 
+  // ═══════════════════════════════════
+  //  ROLE CHECKS
+  // ═══════════════════════════════════
+
   isLoggedIn(): boolean {
     return !!this.getToken();
   }
@@ -119,6 +147,14 @@ export class AuthService {
   isAdmin(): boolean {
     return this.getRole() === 'ADMIN';
   }
+
+  isDriver(): boolean {
+    return this.getRole() === 'DRIVER';
+  }
+
+  // ═══════════════════════════════════
+  //  LOGOUT
+  // ═══════════════════════════════════
 
   logout(): void {
     localStorage.removeItem('token');
@@ -130,6 +166,10 @@ export class AuthService {
   clearStorage(): void {
     this.logout();
   }
+
+  // ═══════════════════════════════════
+  //  AUTH HEADERS
+  // ═══════════════════════════════════
 
   getAuthHeaders(): HttpHeaders {
     const token = this.getToken();

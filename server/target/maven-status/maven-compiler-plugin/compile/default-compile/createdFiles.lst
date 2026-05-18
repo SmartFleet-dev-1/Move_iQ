@@ -1,0 +1,11 @@
+com/edutech/repository/UserRepository.class
+com/edutech/repository/VehicleRepository.class
+com/edutech/exception/GlobalExceptionHandler.class
+com/edutech/repository/MaintenanceRecordRepository.class
+com/edutech/service/CaptchaService$CaptchaData.class
+com/edutech/service/UserService.class
+com/edutech/util/JwtUtil.class
+com/edutech/util/JwtRequestFilter.class
+com/edutech/exception/ResourceNotFoundException.class
+com/edutech/service/VehicleService.class
+com/edutech/exception/InvalidDataException.class

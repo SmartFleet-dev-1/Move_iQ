@@ -1,143 +1,318 @@
-<div class="dashboard-container">
+<div class="fleet-dashboard">
 
-  <div class="dashboard-header">
-    <div>
-      <h2>🚚 SmartFleet Pro Dashboard</h2>
-      <p>Fleet summary, maintenance alerts, and insurance expiry overview</p>
+  <!-- ===== TOP NAV BAR ===== -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <div class="logo-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="20" width="30" height="18" rx="3" fill="#22c55e"/>
+          <rect x="34" y="24" width="12" height="14" rx="3" fill="#166534"/>
+          <circle cx="14" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="28" cy="40" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="42" cy="40" r="4" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SmartFleet Pro</h1>
+        <p>Fleet Command Dashboard</p>
+      </div>
     </div>
-  </div>
 
-  <div class="alert alert-danger" *ngIf="errorMessage">
+    <div class="top-bar-right">
+      <div class="live-chip">
+        <span class="pulse-dot"></span>
+        System Online
+      </div>
+      <div class="admin-chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Admin
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== ERROR ALERT ===== -->
+  <div class="alert-error" *ngIf="errorMessage">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+    </svg>
     {{ errorMessage }}
   </div>
 
-  <!-- Summary Cards -->
-  <div class="summary-grid">
-
-    <div class="summary-card card-blue">
-      <div class="card-icon">🚚</div>
-      <div>
-        <h3>{{ totalVehicles }}</h3>
-        <p>Total Vehicles</p>
+  <!-- ===== WELCOME BANNER ===== -->
+  <section class="welcome-banner">
+    <div class="welcome-text">
+      <h2>Fleet Overview</h2>
+      <p>Monitor vehicles, drivers, maintenance schedules, and insurance policies — all in one place.</p>
+    </div>
+    <div class="welcome-visual">
+      <div class="mini-truck">
+        <svg viewBox="0 0 120 50" fill="none">
+          <rect x="0" y="10" width="75" height="35" rx="4" fill="#22c55e"/>
+          <rect x="2" y="12" width="71" height="10" rx="2" fill="rgba(255,255,255,0.15)"/>
+          <rect x="75" y="18" width="40" height="27" rx="5" fill="#166534"/>
+          <rect x="80" y="22" width="18" height="12" rx="3" fill="rgba(56,189,248,0.2)"/>
+          <circle cx="22" cy="48" r="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <circle cx="55" cy="48" r="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <circle cx="100" cy="48" r="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+        </svg>
       </div>
     </div>
+  </section>
 
-    <div class="summary-card card-green">
-      <div class="card-icon">✅</div>
-      <div>
-        <h3>{{ activeVehicles }}</h3>
-        <p>Active Vehicles</p>
+  <!-- ===== SUMMARY CARDS ===== -->
+  <section class="summary-section">
+    <h3 class="section-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      Fleet Statistics
+    </h3>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon icon-vehicles">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ totalVehicles }}</span>
+          <span class="stat-label">Total Vehicles</span>
+        </div>
+        <div class="stat-bar bar-vehicles"></div>
       </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-active">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ activeVehicles }}</span>
+          <span class="stat-label">Active Vehicles</span>
+        </div>
+        <div class="stat-bar bar-active"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-service">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ underServiceVehicles }}</span>
+          <span class="stat-label">Under Service</span>
+        </div>
+        <div class="stat-bar bar-service"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-inactive">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ inactiveVehicles }}</span>
+          <span class="stat-label">Inactive Vehicles</span>
+        </div>
+        <div class="stat-bar bar-inactive"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-drivers">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ totalDrivers }}</span>
+          <span class="stat-label">Total Drivers</span>
+        </div>
+        <div class="stat-bar bar-drivers"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-available">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+            <polyline points="17 11 19 13 23 9"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ availableDrivers }}</span>
+          <span class="stat-label">Available Drivers</span>
+        </div>
+        <div class="stat-bar bar-available"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-assigned">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ assignedDrivers }}</span>
+          <span class="stat-label">Assigned Drivers</span>
+        </div>
+        <div class="stat-bar bar-assigned"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-insurance">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ totalInsuranceRecords }}</span>
+          <span class="stat-label">Insurance Records</span>
+        </div>
+        <div class="stat-bar bar-insurance"></div>
+      </div>
+
     </div>
+  </section>
 
-    <div class="summary-card card-orange">
-      <div class="card-icon">🛠️</div>
-      <div>
-        <h3>{{ underServiceVehicles }}</h3>
-        <p>Under Service</p>
+  <!-- ===== ALERTS SECTION ===== -->
+  <section class="alerts-section">
+    <h3 class="section-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      Alerts &amp; Notifications
+    </h3>
+
+    <div class="alerts-grid">
+
+      <!-- Maintenance Alert -->
+      <div class="alert-card alert-maintenance">
+        <div class="alert-card-top">
+          <div class="alert-icon-box alert-icon-amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Upcoming Services</h4>
+            <p>Vehicles due for maintenance in the next 30 days</p>
+          </div>
+          <span class="alert-count alert-count-amber">{{ upcomingServices }}</span>
+        </div>
+        <a routerLink="/maintenance" class="alert-action">
+          View Maintenance Schedule
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
       </div>
+
+      <!-- Insurance Alert -->
+      <div class="alert-card alert-insurance">
+        <div class="alert-card-top">
+          <div class="alert-icon-box alert-icon-red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Insurance Expiry Alerts</h4>
+            <p>Policies expiring within the next 30 days</p>
+          </div>
+          <span class="alert-count alert-count-red">{{ insuranceExpiryAlerts }}</span>
+        </div>
+        <a routerLink="/insurance" class="alert-action">
+          View Insurance Policies
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
     </div>
+  </section>
 
-    <div class="summary-card card-gray">
-      <div class="card-icon">⛔</div>
-      <div>
-        <h3>{{ inactiveVehicles }}</h3>
-        <p>Inactive Vehicles</p>
-      </div>
-    </div>
+  <!-- ===== QUICK ACTIONS ===== -->
+  <section class="actions-section">
+    <h3 class="section-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      Quick Actions
+    </h3>
 
-    <div class="summary-card card-purple">
-      <div class="card-icon">👨‍✈️</div>
-      <div>
-        <h3>{{ totalDrivers }}</h3>
-        <p>Total Drivers</p>
-      </div>
-    </div>
+    <div class="actions-grid">
 
-    <div class="summary-card card-teal">
-      <div class="card-icon">🟢</div>
-      <div>
-        <h3>{{ availableDrivers }}</h3>
-        <p>Available Drivers</p>
-      </div>
-    </div>
-
-    <div class="summary-card card-dark">
-      <div class="card-icon">📌</div>
-      <div>
-        <h3>{{ assignedDrivers }}</h3>
-        <p>Assigned Drivers</p>
-      </div>
-    </div>
-
-    <div class="summary-card card-red">
-      <div class="card-icon">📄</div>
-      <div>
-        <h3>{{ totalInsuranceRecords }}</h3>
-        <p>Insurance Records</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Alert Section -->
-  <div class="alert-section">
-
-    <div class="info-card maintenance-alert">
-      <div class="info-card-header">
-        <h4>🛠️ Upcoming Services</h4>
-        <span class="badge badge-warning">{{ upcomingServices }}</span>
-      </div>
-
-      <p>
-        Maintenance records with next service date within the next 30 days.
-      </p>
-
-      <a routerLink="/maintenance" class="card-link">
-        View Maintenance
+      <a routerLink="/vehicles" class="action-card">
+        <div class="action-icon action-icon-vehicles">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="action-text">
+          <strong>Manage Vehicles</strong>
+          <span>Add, edit, or remove fleet vehicles</span>
+        </div>
+        <div class="action-arrow">→</div>
       </a>
+
+      <a routerLink="/drivers" class="action-card">
+        <div class="action-icon action-icon-drivers">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <div class="action-text">
+          <strong>Manage Drivers</strong>
+          <span>Assign, track, and manage drivers</span>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
+
+      <a routerLink="/maintenance" class="action-card">
+        <div class="action-icon action-icon-maintenance">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </div>
+        <div class="action-text">
+          <strong>Manage Maintenance</strong>
+          <span>Schedule and track service records</span>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
+
+      <a routerLink="/insurance" class="action-card">
+        <div class="action-icon action-icon-insurance">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="action-text">
+          <strong>Manage Insurance</strong>
+          <span>Track policies, claims, and renewals</span>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
+
     </div>
-
-    <div class="info-card insurance-alert">
-      <div class="info-card-header">
-        <h4>📢 Insurance Expiry Alerts</h4>
-        <span class="badge badge-danger">{{ insuranceExpiryAlerts }}</span>
-      </div>
-
-      <p>
-        Insurance policies expiring within the next 30 days.
-      </p>
-
-      <a routerLink="/insurance" class="card-link">
-        View Insurance
-      </a>
-    </div>
-
-  </div>
-
-  <!-- Quick Navigation -->
-  <div class="quick-actions">
-
-    <h3>Quick Actions</h3>
-
-    <div class="action-buttons">
-      <a routerLink="/vehicles" class="action-btn vehicle-btn">
-        🚚 Manage Vehicles
-      </a>
-
-      <a routerLink="/drivers" class="action-btn driver-btn">
-        👨‍✈️ Manage Drivers
-      </a>
-
-      <a routerLink="/maintenance" class="action-btn maintenance-btn">
-        🛠️ Manage Maintenance
-      </a>
-
-      <a routerLink="/insurance" class="action-btn insurance-btn">
-        📄 Manage Insurance
-      </a>
-    </div>
-
-  </div>
+  </section>
 
 </div>

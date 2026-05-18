@@ -14,7 +14,7 @@ export class AppComponent {
   constructor(
     public authService: AuthService,
     private router: Router
-  ) { }
+  ) {}
 
   logout(): void {
     const confirmLogout = confirm('Are you sure you want to logout?');
@@ -22,7 +22,5 @@ export class AppComponent {
       this.authService.logout();
       this.router.navigate(['/login']);
     }
-
   }
-
 }
